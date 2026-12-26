@@ -30,6 +30,8 @@ BDC_REF = WORKSPACE / "imazon/00_admin/resources/BR_BDC_2.ref"
 
 # Interactive limit: about 15,000 vector cells reach the browser and redraw without a long wait.
 MAX_CELLS = 15000
+# Raster window limit. New Zealand and France need up to 1.7 million cells because of distant islands.
+MAX_WINDOW = 2_000_000
 GRIDS = [10, 25, 50, 100, 250]
 
 
@@ -175,7 +177,7 @@ def analyze(raw, catalog):
     left, bottom = math.floor(left / size) * size, math.floor(bottom / size) * size
     right, top = math.ceil(right / size) * size, math.ceil(top / size) * size
     width, height = max(1, round((right-left)/size)), max(1, round((top-bottom)/size))
-    if metric_geometry.area / size**2 > MAX_CELLS or width * height > 20 * MAX_CELLS:
+    if metric_geometry.area / size**2 > MAX_CELLS or width * height > MAX_WINDOW:
         raise ValueError(f"This area is too large for a {resolution} km grid. Choose a state or province, draw a smaller area, or use a coarser grid.")
     transform = from_origin(left, top, size, size)
     inside = geometry_mask([mapping(metric_geometry)], (height, width), transform, invert=True)

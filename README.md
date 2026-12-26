@@ -2,6 +2,8 @@
 
 ForageScope AI is a local web map that compares rainfall and soil pH with the published growing ranges of four tropical forage grasses. Users change rainfall, pH, drainage, fertility or dry-season length and see which species still fits, cell by cell, and which factor rules the others out.
 
+**[Open the online map](https://abrandaojr.github.io/foragescope-ai/)**
+
 With 20% less rainfall, the leading species or tie changes in 29 of the 71 cultivated-grassland cells in the 250 km world view. In Kenya, at 10 km, it changes in 22 of 197. Every changed cell crosses a published rainfall limit, 1,000 mm for Koronivia grass or 1,500 mm for palisade grass.
 
 ![World view with 250 km cells: 1,403 complete, 71 selected as cultivated grassland, 766 with missing inputs](docs/images/world_250km.png)
@@ -14,7 +16,11 @@ With 20% less rainfall, the leading species or tie changes in 29 of the 71 culti
 
 > **Prototype.** No agronomist has reviewed the profiles and no field trial has tested the results. Do not use the output as planting advice.
 
-## Run it
+## Use it online
+
+The [online map](https://abrandaojr.github.io/foragescope-ai/) runs entirely in the browser. It covers the world at 250 km and each country at its finest grid, with the same rules as the Python version. PDF reports, drawn areas, states and provinces, and other grid sizes need the local version below.
+
+## Run it locally
 
 Python 3.12 is the tested version. The repository includes the data, so the application needs no account, API key or internet connection after installation.
 
@@ -61,6 +67,8 @@ The most restrictive factor sets the class, so a favorable factor cannot offset 
 ```
 
 The 48 tests cover the rules, the grids, the reports, the map guide and the HTTP server. Report tests need Arial.
+
+`codes/build_pages.py` builds the online map in `work/pages`. `tests/browser_pages.py` then compares it with the Python engine in 11 scenarios and 72,150 cells. That check also needs Playwright and Chromium.
 
 ## Repository layout
 
