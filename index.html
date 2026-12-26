@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'"><meta name="description" content="Map that compares rainfall and soil pH with published ranges of four tropical forage grasses."><link rel="icon" href="symbol.png"><meta name="author" content="Amintas Brandão Jr."><title>ForageScope AI | Explore forage scenarios</title>
+  <link rel="stylesheet" href="identity.css"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="map.css">
+  <script src="vendor/leaflet.js" defer></script><script src="demo.js" defer></script><script src="map.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#map">Skip to map</a>
+  <header class="topbar">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span>ForageScope AI</span>
+    <label class="sr-only" for="map-country">Country</label><select id="map-country" aria-label="Country"><option>Loading…</option></select>
+    <span class="year">2022</span>
+    <button id="map-download" type="button" disabled title="Download data and sources">Download</button>
+  </header>
+  <main class="map-workspace">
+    <div id="map" aria-label="Grassland and forage scenario map" tabindex="0"></div>
+    <div id="reference-map" aria-hidden="true" hidden></div>
+    <div id="compare-labels" class="compare-labels" aria-hidden="true" hidden><span>Reference</span><span>Scenario</span></div>
+    <div id="swipe-control" class="swipe-control" hidden><label class="sr-only" for="map-swipe">Reference and scenario divider</label><input id="map-swipe" type="range" min="0" max="100" value="50" aria-label="Reference and scenario divider"></div>
+    <nav class="map-toolbar" aria-label="Map tools">
+      <button id="toggle-explore" type="button" aria-expanded="true">Explore</button>
+      <button type="button" data-panel="layers" aria-expanded="false">Layers</button>
+      
+      <button type="button" data-panel="assistant" aria-expanded="false"><span class="sprout-badge"><img class="sprout-icon" src="sprout.png" alt=""></span>Sprout</button>
+      <button type="button" data-panel="more" aria-expanded="false">More</button>
+    </nav>
+    <div class="map-top"><div id="global-overview" class="global-overview" aria-live="polite" hidden></div>
+    <div id="change-summary" class="global-overview" aria-live="polite" hidden></div>
+    <div class="map-notices"><a id="demo-note" href="https://github.com/abrandaojr/foragescope-ai">Online demo · not planting advice</a><span id="map-status" role="status">Loading…</span><span id="map-hint" hidden>Management assumptions</span><button id="map-compare" type="button" aria-pressed="false" hidden>Compare</button><button id="map-clear-area" type="button" hidden>Clear area</button></div></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section class="legend-panel" aria-label="Legend"><button id="toggle-legend" type="button" aria-expanded="false">Legend</button><div id="map-legend"></div><div id="map-caption">Regional screening</div></section>
+    <section class="scenario-dock" aria-label="Explore the conditions"><div class="scenario-heading"><strong>Explore the conditions</strong><span>Adjust a variable. Watch the map change.</span></div><div class="scenario-sliders">        <label for="map-rain-change">Rainfall <output id="rain-change-value">0%</output></label><input id="map-rain-change" type="range" min="-80" max="100" step="5" value="0">
+        <label for="map-ph-change">pH <output id="ph-change-value">0</output></label><input id="map-ph-change" type="range" min="-2" max="2" step="0.1" value="0">
+</div><div class="scenario-actions"><button id="map-reference" type="button" disabled>Save reference</button><button id="dock-reset" type="button">Reset</button><button type="button" data-panel="scenario" aria-expanded="false">Management</button></div></section>
+    <aside id="drawer" class="drawer" aria-labelledby="drawer-title" hidden>
+      <div class="drawer-heading"><h1 id="drawer-title">Layers</h1><button id="drawer-close" type="button" aria-label="Close panel">Close</button></div>
+      <section id="panel-more" class="drawer-panel" hidden><div class="more-menu"><button type="button" data-panel="scenario">Management assumptions</button><button id="map-draw" type="button" aria-pressed="false" hidden>Draw an area</button><button type="button" data-panel="photos">Forage photos</button><button type="button" data-panel="about">About and method</button><button type="button" data-panel="sources">Sources and limits</button></div><p>ForageScope AI<br/>Explore with evidence.</p><p>PDF reports, drawn areas, states and provinces, and other grid sizes are in the <a href="https://github.com/abrandaojr/foragescope-ai">downloadable version</a>.</p></section>
+      <section id="panel-layers" class="drawer-panel" hidden>
+        <label for="map-layer">Map</label><select id="map-layer"><option value="pasture">Grassland</option><option value="best">Forage options</option><option value="rain">Rainfall</option><option value="ph">pH</option><option value="species">Species match</option><option value="limiting">Limiting factor</option></select>
+        <div id="species-control" hidden><label for="map-species">Species</label><select id="map-species"></select></div>
+        <label for="map-pasture">Land cover</label><select id="map-pasture"><option value="cultivated">Cultivated grassland</option><option value="both">Cultivated + natural</option><option value="natural">Natural / semi-natural</option><option value="all">All land cover</option></select>
+        <label for="map-resolution">Grid, set by the area</label><select id="map-resolution" disabled><option value="10">10 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="250" selected>250 km</option></select>
+        <details><summary>Environmental filters</summary><div class="field-pair"><div><label for="map-rain-min">Rainfall min. (mm)</label><input id="map-rain-min" type="number" min="0" max="12000" value="0"></div><div><label for="map-rain-max">Max. (mm)</label><input id="map-rain-max" type="number" min="0" max="12000" value="12000"></div></div><div class="field-pair"><div><label for="map-ph-min">pH min.</label><input id="map-ph-min" type="number" min="0" max="14" step="0.1" value="0"></div><div><label for="map-ph-max">Max.</label><input id="map-ph-max" type="number" min="0" max="14" step="0.1" value="14"></div></div></details>
+        <button type="button" class="apply primary">Apply</button>
+      </section>
+      <section id="panel-scenario" class="drawer-panel" hidden>
+        <details><summary>Management assumptions</summary><label for="map-drainage">Drainage</label><select id="map-drainage"></select><label for="map-fertility">Fertility</label><select id="map-fertility"></select><label for="map-dry">Dry season (months)</label><input id="map-dry" type="number" min="0" max="12" step="0.5" placeholder="Not assessed"></details>
+        <div class="button-pair"><button id="map-reset-scenario" type="button">Reset changes</button></div><button type="button" class="apply primary">Update map</button>
+      </section>
+      <section id="panel-photos" class="drawer-panel" hidden><div id="photo-gallery"></div></section>
+      <section id="panel-sources" class="drawer-panel" hidden>
+        <div id="spatial-sources"></div><details><summary>CGIAR knowledge</summary><p>Species, germplasm and agronomic evidence. Public portals are linked in this MVP; accession and trial records are not yet integrated.</p><a href="https://alliancebioversityciat.org/future-seeds" target="_blank" rel="noopener noreferrer">Future Seeds</a><br><a href="https://www.ilri.org/research/facilities/ilri-genebank" target="_blank" rel="noopener noreferrer">ILRI Forage Genebank</a><br><a href="https://docs.genesys-pgr.org/docs/manual/climate-search/" target="_blank" rel="noopener noreferrer">Genesys climate and accessions</a></details>
+        <details><summary>Analysis limits</summary><p>Regional screening with no agronomic validation. Rainfall is from 2022, not a climate normal. Estimated pH is for 0–5 cm. Grassland classes represent cells, not hectares.</p><p>Drainage, fertility and dry-season length are uniform assumptions. Temperature and texture are not assessed. Rainfall coverage is 50° S–50° N. The pilot is not validated across all climates. Natural areas do not imply land available for expansion.</p><p>Ties are retained. Outside a documented envelope does not establish that cultivation is impossible.</p><div id="map-summary"></div></details>
+        <details><summary>Method and references</summary><p>Documented species envelopes. The most restrictive factor sets the class; favorable factors cannot average away an incompatibility.</p><a href="https://tropicalforages.info/" target="_blank" rel="noopener noreferrer">Tropical Forages</a></details>
+      </section>
+      <section id="panel-about" class="drawer-panel" hidden>
+        <h2>How the method works</h2><p>Change rainfall, pH or management assumptions for a selected area. The map shows how the forage matches respond to those conditions.</p>
+        <a class="method-full" href="method.png" target="_blank" rel="noopener noreferrer"><img class="method-image" src="method.png" alt="Scientific workflow with 18 grayscale illustrations. Spatial context and scenario inputs feed published species rules; map comparison leads back to adjusting the inputs. Sources and limitations accompany the report."><span>Open the full method figure</span></a>
+        <div id="method-steps" class="method-steps"></div>
+        <p class="method-caption">Figure 1. Mapped inputs describe the environment; controls define a scenario. Published profiles supply the screening rules. Geographic symbols are schematic and show no measured quantities.</p>
+        <p>Source data and user assumptions remain separate. The most restrictive documented factor sets the class. Missing essential evidence prevents a complete match; ties remain visible.</p>
+        <p>The pilot uses rainfall from 2022, soil pH and a representative grassland overview. It supports regional screening. Local planting decisions require agronomic review. Kenya is the only worked country example.</p>
+        <details><summary>Figure sources</summary><p>[1] <a href="https://doi.org/10.1038/s41597-024-04139-6" target="_blank" rel="noopener noreferrer">Parente et al. (2024), grassland data</a><br>[2] <a href="https://doi.org/10.1038/sdata.2015.66" target="_blank" rel="noopener noreferrer">Funk et al. (2015), rainfall</a><br>[3] <a href="https://doi.org/10.5194/soil-7-217-2021" target="_blank" rel="noopener noreferrer">Poggio et al. (2021), soil properties</a><br>[6] <a href="https://tropicalforages.info/" target="_blank" rel="noopener noreferrer">Cook et al. (2005), Tropical Forages</a></p><p>Original grayscale illustrations; geographic outlines from Natural Earth, public domain.</p></details>
+        <p>Sprout guides map exploration. It follows explicit rules; no language model is active unless the Sprout panel names one.</p>
+      </section>
+      <section id="panel-reports" class="drawer-panel" hidden>
+        <p>Save the current map with the conditions, source records and limits behind the result.</p>
+        <label for="report-scope">Report scale</label><select id="report-scope"><option value="country">Country</option><option value="admin1">State / province / equivalent</option><option value="cell">Selected grid cell</option></select>
+        <label for="map-admin1">Administrative unit</label><select id="map-admin1"><option value="">Entire country</option></select>
+        <p id="admin1-note">Choose a country to list its states, provinces or equivalents.</p>
+        <button id="report-download" type="button" class="primary">Generate PDF</button><p id="report-status" role="status"></p>
+      </section>
+      <section id="panel-assistant" class="drawer-panel" hidden>
+        <img class="assistant-mascot" src="sprout.png" alt="Sprout, a 3D tuft of forage grass"><p id="assistant-mode">Sprout follows fixed rules. No language model is connected.</p><p>Try “reduce rainfall by 20%” or “increase pH by 0.5.” Sprout can change rainfall and pH, save a reference and compare maps.</p>
+        <div id="assistant-history" aria-live="polite"></div><form id="assistant-form"><label for="assistant-message">What would you like to change?</label><textarea id="assistant-message" rows="3" maxlength="2000" required></textarea><button id="assistant-send" type="submit" class="primary">Update the map</button></form>
+      </section>
+      <section id="panel-cell" class="drawer-panel" hidden><div id="map-cell"></div></section>
+    </aside>
+  </main>
+</body></html>
