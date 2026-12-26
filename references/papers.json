@@ -1,0 +1,1242 @@
+[
+  {
+    "DOI": "10.1038/s41597-024-04139-6",
+    "title": [
+      "Annual 30-m maps of global grassland class and extent (2000–2022) based on spatiotemporal Machine Learning"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-1589-0467",
+        "authenticated-orcid": false,
+        "given": "Leandro",
+        "family": "Parente",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lindsey",
+        "family": "Sloat",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vinicius",
+        "family": "Mesquita",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4007-2896",
+        "authenticated-orcid": false,
+        "given": "Davide",
+        "family": "Consoli",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Radost",
+        "family": "Stanimirova",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tomislav",
+        "family": "Hengl",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Carmelo",
+        "family": "Bonannella",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nathália",
+        "family": "Teles",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ichsani",
+        "family": "Wheeler",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Maria",
+        "family": "Hunter",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Steffen",
+        "family": "Ehrmann",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Laerte",
+        "family": "Ferreira",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ana Paula",
+        "family": "Mattos",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bernard",
+        "family": "Oliveira",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3927-5856",
+        "authenticated-orcid": false,
+        "given": "Carsten",
+        "family": "Meyer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Murat",
+        "family": "Şahin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Martijn",
+        "family": "Witjes",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0420-8549",
+        "authenticated-orcid": false,
+        "given": "Steffen",
+        "family": "Fritz",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6981-6708",
+        "authenticated-orcid": false,
+        "given": "Ziga",
+        "family": "Malek",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Fred",
+        "family": "Stolle",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Scientific Data"
+    ],
+    "volume": "11",
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          11
+        ]
+      ]
+    }
+  },
+  {
+    "DOI": "10.1038/sdata.2015.66",
+    "title": [
+      "The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes"
+    ],
+    "author": [
+      {
+        "given": "Chris",
+        "family": "Funk",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pete",
+        "family": "Peterson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Martin",
+        "family": "Landsfeld",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Diego",
+        "family": "Pedreros",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "James",
+        "family": "Verdin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shraddhanand",
+        "family": "Shukla",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gregory",
+        "family": "Husak",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "James",
+        "family": "Rowland",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Laura",
+        "family": "Harrison",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andrew",
+        "family": "Hoell",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Joel",
+        "family": "Michaelsen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Scientific Data"
+    ],
+    "volume": "2",
+    "published": {
+      "date-parts": [
+        [
+          2015,
+          12,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "DOI": "10.5194/soil-7-217-2021",
+    "title": [
+      "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-1892-0764",
+        "authenticated-orcid": false,
+        "given": "Laura",
+        "family": "Poggio",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "corresponding-author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5851-2071",
+        "authenticated-orcid": false,
+        "given": "Luis M.",
+        "family": "de Sousa",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2367-3067",
+        "authenticated-orcid": false,
+        "given": "Niels H.",
+        "family": "Batjes",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0959-9358",
+        "authenticated-orcid": false,
+        "given": "Gerard B. M.",
+        "family": "Heuvelink",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bas",
+        "family": "Kempen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2324-3000",
+        "authenticated-orcid": false,
+        "given": "Eloi",
+        "family": "Ribeiro",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4558-1286",
+        "authenticated-orcid": false,
+        "given": "David",
+        "family": "Rossiter",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "SOIL"
+    ],
+    "volume": "7",
+    "page": "217-240",
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          6,
+          14
+        ]
+      ]
+    }
+  },
+  {
+    "DOI": "10.1016/j.agrformet.2011.09.005",
+    "title": [
+      "Empirical approaches for assessing impacts of climate change on agriculture: The EcoCrop model and a case study with grain sorghum"
+    ],
+    "author": [
+      {
+        "given": "Julian",
+        "family": "Ramirez-Villegas",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andy",
+        "family": "Jarvis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Peter",
+        "family": "Läderach",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Agricultural and Forest Meteorology"
+    ],
+    "volume": "170",
+    "page": "67-78",
+    "published": {
+      "date-parts": [
+        [
+          2013,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "DOI": "10.1016/j.rse.2014.02.015",
+    "title": [
+      "Good practices for estimating area and assessing accuracy of land change"
+    ],
+    "author": [
+      {
+        "given": "Pontus",
+        "family": "Olofsson",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Giles M.",
+        "family": "Foody",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Martin",
+        "family": "Herold",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stephen V.",
+        "family": "Stehman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Curtis E.",
+        "family": "Woodcock",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael A.",
+        "family": "Wulder",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Remote Sensing of Environment"
+    ],
+    "volume": "148",
+    "page": "42-57",
+    "published": {
+      "date-parts": [
+        [
+          2014,
+          5
+        ]
+      ]
+    }
+  },
+  {
+    "DOI": "10.1073/pnas.0903694106",
+    "title": [
+      "Evidence for biological nitrification inhibition in\n                    <i>Brachiaria</i>\n                    pastures"
+    ],
+    "author": [
+      {
+        "given": "G. V.",
+        "family": "Subbarao",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Japan International Research Center for Agricultural Sciences, Ibaraki 305-8686, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "K.",
+        "family": "Nakahara",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Japan International Research Center for Agricultural Sciences, Ibaraki 305-8686, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M. P.",
+        "family": "Hurtado",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "H.",
+        "family": "Ono",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "National Food Research Institute, National Agriculture and Food Research Organization, Ibaraki 305-8642, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "D. E.",
+        "family": "Moreta",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "A. F.",
+        "family": "Salcedo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "A. T.",
+        "family": "Yoshihashi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Japan International Research Center for Agricultural Sciences, Ibaraki 305-8686, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "T.",
+        "family": "Ishikawa",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Japan International Research Center for Agricultural Sciences, Ibaraki 305-8686, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Ishitani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Ohnishi-Kameyama",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "National Food Research Institute, National Agriculture and Food Research Organization, Ibaraki 305-8642, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Yoshida",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "National Food Research Institute, National Agriculture and Food Research Organization, Ibaraki 305-8642, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Rondon",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          },
+          {
+            "name": "International Development Research Centre, 150 Kent Street, Ottawa, ON, Canada K1G 3H9;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "I. M.",
+        "family": "Rao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "C. E.",
+        "family": "Lascano",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Centro Internacional de Agricultura Tropical, A.A. 6713, Cali, Colombia;"
+          },
+          {
+            "name": "Corpoica, Kilometro 14 via Mosquera, Bogota, Colombia; and"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "W. L.",
+        "family": "Berry",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Ecology and Evolutionary Biology, University of California, Los Angeles, CA 90024"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "O.",
+        "family": "Ito",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Japan International Research Center for Agricultural Sciences, Ibaraki 305-8686, Japan;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Proceedings of the National Academy of Sciences"
+    ],
+    "volume": "106",
+    "page": "17302-17307",
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          10,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "DOI": "10.5194/essd-13-4349-2021",
+    "title": [
+      "ERA5-Land: a state-of-the-art global reanalysis dataset for land applications"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5997-290X",
+        "authenticated-orcid": false,
+        "given": "Joaquín",
+        "family": "Muñoz-Sabater",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "corresponding-author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0643-2643",
+        "authenticated-orcid": false,
+        "given": "Emanuel",
+        "family": "Dutra",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anna",
+        "family": "Agustí-Panareda",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1095-2702",
+        "authenticated-orcid": false,
+        "given": "Clément",
+        "family": "Albergel",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6564-1699",
+        "authenticated-orcid": false,
+        "given": "Gabriele",
+        "family": "Arduini",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1745-3634",
+        "authenticated-orcid": false,
+        "given": "Gianpaolo",
+        "family": "Balsamo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8646-8701",
+        "authenticated-orcid": false,
+        "given": "Souhail",
+        "family": "Boussetta",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4393-931X",
+        "authenticated-orcid": false,
+        "given": "Margarita",
+        "family": "Choulga",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0992-3667",
+        "authenticated-orcid": false,
+        "given": "Shaun",
+        "family": "Harrigan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5330-7071",
+        "authenticated-orcid": false,
+        "given": "Hans",
+        "family": "Hersbach",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7368-7953",
+        "authenticated-orcid": false,
+        "given": "Brecht",
+        "family": "Martens",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6186-5751",
+        "authenticated-orcid": false,
+        "given": "Diego G.",
+        "family": "Miralles",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1169-3098",
+        "authenticated-orcid": false,
+        "given": "María",
+        "family": "Piles",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3796-149X",
+        "authenticated-orcid": false,
+        "given": "Nemesio J.",
+        "family": "Rodríguez-Fernández",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7998-0130",
+        "authenticated-orcid": false,
+        "given": "Ervin",
+        "family": "Zsoter",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1874-5380",
+        "authenticated-orcid": false,
+        "given": "Carlo",
+        "family": "Buontempo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jean-Noël",
+        "family": "Thépaut",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Earth System Science Data"
+    ],
+    "volume": "13",
+    "page": "4349-4383",
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          9,
+          7
+        ]
+      ]
+    }
+  }
+]

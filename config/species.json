@@ -1,0 +1,141 @@
+{
+  "version": "2026-12-26.1",
+  "status": "provisional_literature_screening",
+  "checked_at": "2026-12-26",
+  "profiles": [
+    {
+      "id": "brizantha",
+      "name": "Urochloa brizantha",
+      "common": "Palisade grass",
+      "scope": "Species-level profile; cultivar tolerances are not interchangeable.",
+      "rain": {
+        "range": [
+          1500,
+          3500
+        ],
+        "preferred": [
+          1500,
+          3500
+        ],
+        "basis": "Documented best-adapted rainfall range. Occurrence below 1,000 mm is not adopted as a cultivation threshold."
+      },
+      "ph": {
+        "range": [
+          4,
+          8
+        ],
+        "preferred": null,
+        "basis": "Documented range for well-drained soils."
+      },
+      "dry_max": 6,
+      "drainage": [
+        "well"
+      ],
+      "fertility": [
+        "medium",
+        "high"
+      ],
+      "notes": "Low fertility limits production. Flooding tolerance varies among cultivars. Temperature, pests and management are not assessed.",
+      "source": "https://tropicalforages.info/text/entities/urochloa_brizantha.htm"
+    },
+    {
+      "id": "humidicola",
+      "name": "Urochloa humidicola",
+      "common": "Koronivia grass",
+      "scope": "Species-level screening ranges; exceptional records are not extrapolated.",
+      "rain": {
+        "range": [
+          1000,
+          4000
+        ],
+        "preferred": null,
+        "basis": "Usual cultivated range with reasonably distributed rainfall."
+      },
+      "ph": {
+        "range": [
+          4,
+          7
+        ],
+        "preferred": null,
+        "basis": "Range reported for collection-site soils. Exceptional values of 3.5 or 8.5 do not define this pilot envelope."
+      },
+      "dry_max": null,
+      "drainage": [
+        "well",
+        "imperfect",
+        "poor"
+      ],
+      "fertility": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "notes": "Tolerates poor drainage and short flooding. Vigor may decline below 1,600 mm with dry seasons longer than 6 months. Permanent waterlogging is not included.",
+      "source": "https://tropicalforages.info/text/entities/urochloa_humidicola.htm"
+    },
+    {
+      "id": "buffel",
+      "name": "Cenchrus ciliaris",
+      "common": "Buffel grass",
+      "scope": "Species-level rainfall range describes natural distribution, not a yield response curve.",
+      "rain": {
+        "range": [
+          100,
+          1000
+        ],
+        "preferred": [
+          300,
+          750
+        ],
+        "basis": "Natural distribution and most common rainfall range. Exceptional cultivation in wetter settings does not define this pilot."
+      },
+      "ph": {
+        "range": [
+          5.5,
+          8
+        ],
+        "preferred": [
+          7,
+          8
+        ],
+        "basis": "Documented lower growth threshold and preferred range. The adopted upper value of 8 reflects available documentation, not a physiological limit."
+      },
+      "dry_max": null,
+      "drainage": [
+        "well"
+      ],
+      "fertility": [
+        "high"
+      ],
+      "notes": "Sensitive to prolonged waterlogging. Fertility management and invasion risk require local review. No maximum dry-season length is quantified in this profile.",
+      "source": "https://tropicalforages.info/text/entities/cenchrus_ciliaris.htm"
+    },
+    {
+      "id": "maximus_tm",
+      "name": "Megathyrsus maximus",
+      "common": "Guinea grass",
+      "scope": "Tall and medium types; the profile does not represent all cultivars.",
+      "rain": {
+        "range": [
+          900,
+          4000
+        ],
+        "preferred": [
+          1100,
+          2500
+        ],
+        "basis": "Documented rainfall range for the selected growth types."
+      },
+      "ph": null,
+      "dry_max": 5,
+      "drainage": [
+        "well"
+      ],
+      "fertility": [
+        "high"
+      ],
+      "notes": "Temperature, local adaptation and cultivar-specific behavior require review. Missing pH evidence prevents selection as a complete match.",
+      "source": "https://tropicalforages.info/text/entities/megathyrsus_maximus.htm"
+    }
+  ]
+}

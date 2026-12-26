@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "cells": 1403,
+    "candidate_cells": 71,
+    "no_data": 766,
+    "filtered": 1332,
+    "best_counts": {
+      "buffel": 27,
+      "none": 1,
+      "tie": 16,
+      "humidicola": 27
+    }
+  },
+  "dry": {
+    "cells": 1403,
+    "candidate_cells": 71,
+    "no_data": 766,
+    "filtered": 1332,
+    "best_counts": {
+      "buffel": 42,
+      "tie": 8,
+      "humidicola": 15,
+      "none": 6
+    }
+  },
+  "changed_cells": 29,
+  "settings": {
+    "country": "WORLD",
+    "resolution_km": 250,
+    "pasture": "cultivated",
+    "drainage": "well",
+    "fertility": "medium"
+  },
+  "scenario": {
+    "country": "WORLD",
+    "resolution_km": 250,
+    "pasture": "cultivated",
+    "drainage": "well",
+    "fertility": "medium",
+    "rain_multiplier": 0.8
+  },
+  "interpretation": "Counts of representative 250 km cells, not hectares or a representative sample of all pastures"
+}

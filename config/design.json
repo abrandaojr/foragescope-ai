@@ -1,0 +1,71 @@
+{
+  "font_family": "Arial",
+  "font_size_pt": 11,
+  "map_only": true,
+  "template_reference": "mountain_v1, slide 13",
+  "instruction_date": "2026-12-26",
+  "scope": "ForageScope AI interface and reports",
+  "platform": {
+    "name": "ForageScope AI",
+    "tagline": "Explore with evidence.",
+    "name_status": "working project name; no trademark clearance claimed",
+    "purpose": "An interactive global map for exploring how environmental and management assumptions change forage options.",
+    "mascot": {
+      "name": "Sprout",
+      "form": "A small tuft of forage grass with a face",
+      "role": "Guide the user through scenario exploration; never indicate scientific approval."
+    }
+  },
+  "palette": {
+    "primary": "#173C34",
+    "ink": "#252A2D",
+    "muted": "#62706B",
+    "surface": "#F4F3EC",
+    "rule": "#D8DEDA",
+    "white": "#FFFFFF",
+    "scenario_change": "#B55436"
+  },
+  "logo": {
+    "concept": "A three-by-three map grid crossed by a slider. Territory and adjustable conditions form one symbol.",
+    "implementation": "CSS in the application, native vector drawing in PDF, PNG delivery symbol."
+  },
+  "interaction": [
+    "Choose a territory",
+    "Adjust rainfall, pH and management assumptions",
+    "Compare the reference and the scenario",
+    "Inspect each forage and its limiting evidence"
+  ],
+  "questions": [
+    "Which forage options match the selected conditions?",
+    "What changes if rainfall falls or soil pH changes?",
+    "Which condition limits each forage?",
+    "Where do leading options change between scenarios?",
+    "What supporting evidence and validation are still needed?"
+  ],
+  "language": {
+    "locale": "en-US",
+    "rule": "Natural American English in all user-facing products, reports, interface, assistant and method image",
+    "confirmed": "2026-12-26"
+  },
+  "evidence_policy": {
+    "principle": "Every proposed solution must be supported by documented literature or explicit source data.",
+    "missing_evidence": "No supported recommendation; show the gap.",
+    "assistant": "Language models interpret requests; scientific interpretations are rendered from the sourced rule engine, not invented by a model.",
+    "required_fields": [
+      "source",
+      "applicability",
+      "rule version",
+      "limiting factor",
+      "missing evidence"
+    ]
+  },
+  "profile_colors": {
+    "brizantha": "#166534",
+    "humidicola": "#2171b5",
+    "buffel": "#c77412",
+    "maximus_tm": "#CC79A7",
+    "tie": "#7c4a99",
+    "none": "#858585",
+    "excluded": "#f1f1ef"
+  }
+}

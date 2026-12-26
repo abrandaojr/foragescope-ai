@@ -1,0 +1,29 @@
+{
+  "status": "Curated example only; no live accession or trial database integration",
+  "profiles": {
+    "humidicola": [
+      {
+        "citation": "Subbarao et al. (2009), PNAS",
+        "title": "Evidence for biological nitrification inhibition in Brachiaria pastures",
+        "url": "https://doi.org/10.1073/pnas.0903694106",
+        "trait": "Biological nitrification inhibition",
+        "interpretation": "Research evidence for this trait. It is not an emissions-reduction factor applicable to every location or cultivar.",
+        "model_use": "Reference annotation only; not used to change the suitability class"
+      }
+    ]
+  },
+  "resource_links": [
+    {
+      "label": "Future Seeds",
+      "url": "https://alliancebioversityciat.org/future-seeds"
+    },
+    {
+      "label": "ILRI Forage Genebank",
+      "url": "https://www.ilri.org/research/facilities/ilri-genebank"
+    },
+    {
+      "label": "Genesys Climate Search",
+      "url": "https://docs.genesys-pgr.org/docs/manual/climate-search/"
+    }
+  ]
+}

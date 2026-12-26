@@ -1,0 +1,56 @@
+{
+  "status": "official since 20 November 2026",
+  "standard": "shared/lego_architecture.md, section 7",
+  "color": {
+    "forest": "#173C34",
+    "ink": "#252A2D",
+    "muted": "#62706B",
+    "light": "#D8DEDA",
+    "pale": "#F4F3EC",
+    "panel": "#EDEEEB",
+    "white": "#FFFFFF",
+    "map_other": "#D5D5D1"
+  },
+  "color_roles": {
+    "forest": "the one accent: titles, links, highlighted series",
+    "ink": "body text and outlines",
+    "muted": "secondary text, sources, folios",
+    "light": "rules and secondary fills",
+    "pale": "background fill of context areas",
+    "panel": "background of source cards",
+    "white": "page and slide background",
+    "map_other": "map areas outside the classes of interest"
+  },
+  "type": {
+    "family": "Source Sans 3",
+    "family_bold": "Source Sans 3 Semibold",
+    "font_dir": "~/.local/share/fonts/source-sans-3",
+    "levels": ["small", "body", "title", "display", "hero"],
+    "base_pt": {"slide": 12.2, "print": 14}
+  },
+  "grid": {
+    "golden": 1.618033988749895,
+    "columns": 12,
+    "unit_pt_print": 4,
+    "unit_px_screen": 8,
+    "print_gutter_pt": 12,
+    "print_margin_pt": 44,
+    "slide_margin_in": 0.6666666666666666
+  },
+  "figure": {
+    "font": "Arial",
+    "font_dir": "~/.local/share/fonts/imazon-atlas",
+    "font_pt": 7,
+    "ink": "#222222",
+    "grid": "#E6E6E6",
+    "muted": "#8C8C8C",
+    "categorical": ["#000000", "#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7"],
+    "widths_cm": {"1col": 5.7, "2col": 12.1, "3col": 18.4}
+  },
+  "project_identities": {
+    "imazon": {"source": "imazon/02_projects/atlas_pasture/codes/ui/imazon_identity.css", "format": "css variables", "prefix": "--imz-", "font": "Arial"}
+  },
+  "scientific_palettes": {
+    "mapbiomas_collection11": "imazon/01_shared_data/mapbiomas_collection11/00_raw/legend_code_mapbiomas_brazil_collection_11.csv"
+  }
+}

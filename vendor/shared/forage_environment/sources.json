@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-26",
+  "files": [
+    {
+      "path": "inputs/chirps-v2.0.2022.tif",
+      "bytes": 57616544,
+      "sha256": "ce97bd0697f5862e168b24269ee3cfaa9cff81d7c3ffa2a3e5ddd22966900b14"
+    },
+    {
+      "path": "inputs/phh2o_0-5cm_mean_5000.tif",
+      "bytes": 4264169,
+      "sha256": "a74bc7e8551e8e281f7abb9cfc4fe3d60a72717c8cb131f7feb51b43a893c8c9"
+    },
+    {
+      "path": "outputs/gpw_2022_overview.tif",
+      "bytes": 52481,
+      "sha256": "d5fc5942ea55bad8312939f5b3ec87d39ff05704d50f4e7088abeaa0d2a341b6"
+    },
+    {
+      "path": "outputs/gpw_2022_overview_0016deg.tif",
+      "bytes": 4598611,
+      "sha256": "40e884bb5c0d7b8e4472126a82e928b8b1a0075eb32d57823a6315dc40d1eb74"
+    }
+  ]
+}

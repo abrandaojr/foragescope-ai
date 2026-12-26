@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "cells": 5830,
+    "candidate_cells": 197,
+    "no_data": 106,
+    "filtered": 5633,
+    "best_counts": {
+      "buffel": 130,
+      "tie": 60,
+      "humidicola": 7
+    }
+  },
+  "dry": {
+    "cells": 5830,
+    "candidate_cells": 197,
+    "no_data": 106,
+    "filtered": 5633,
+    "best_counts": {
+      "buffel": 137,
+      "humidicola": 15,
+      "tie": 45
+    }
+  },
+  "changed_cells": 22,
+  "settings": {
+    "country": "KEN",
+    "resolution_km": 10,
+    "pasture": "cultivated",
+    "drainage": "well",
+    "fertility": "medium"
+  },
+  "scenario": {
+    "country": "KEN",
+    "resolution_km": 10,
+    "pasture": "cultivated",
+    "drainage": "well",
+    "fertility": "medium",
+    "rain_multiplier": 0.8
+  },
+  "cell": "50-10",
+  "admin1": {
+    "id": "32016919B96045830258165",
+    "name": "West Pokot",
+    "summary": {
+      "cells": 90,
+      "candidate_cells": 2,
+      "no_data": 0,
+      "filtered": 88,
+      "best_counts": {
+        "buffel": 2
+      }
+    }
+  }
+}

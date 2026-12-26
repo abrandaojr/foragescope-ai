@@ -1,0 +1,16 @@
+ref. system : Brazil Data Cube (BDC) Grid System V2 CRS
+projection  : Alber's Equal Area Conic
+datum       : SIRGAS-2000
+delta WGS84 : 0 0 0
+ellipsoid   : GRS80
+major s-ax  : 6378137
+minor s-ax  : 6356752.314
+origin long : -54
+origin lat  : -12
+origin X    : 5000000
+origin Y    : 10000000
+scale fac   : na
+units       : m
+parameters  : 2
+stand ln 1  : -2
+stand ln 2  : -22

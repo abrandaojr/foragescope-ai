@@ -1,0 +1,13 @@
+{
+  "source": "https://zenodo.org/records/13890417/files/gpw_grassland_rf.savgol.bthr_c_30m_20220101_20221231_go_epsg.4326_v1.tif?download=1",
+  "year": 2022,
+  "source_doi": "10.5281/zenodo.13890417",
+  "method": "nearest overview screening only; not area-preserving",
+  "resolution_degrees": [
+    0.24930555555552322,
+    0.18333333333330956
+  ],
+  "source_resolution_degrees": 0.00025,
+  "license": "CC BY 4.0",
+  "checked_at": "2026-12-26"
+}

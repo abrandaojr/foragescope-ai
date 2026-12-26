@@ -1,0 +1,58 @@
+[
+  {
+    "id": "brizantha",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/261834208/original.jpeg",
+    "author": "Samantha Bazan",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/photos/261834208",
+    "gbif": "https://www.gbif.org/occurrence/4145440526",
+    "note": "Fotografia de referência da espécie; não identifica cultivar.",
+    "file": "inputs/brizantha.jpg",
+    "sha256": "38e9a8a55284f4e5eb97e6a96c0a034dcbc29c4abec5686883aaf7a1e42b025c",
+    "retrieved_at": "2026-12-26",
+    "modified": false
+  },
+  {
+    "id": "buffel",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610400654/original.jpg",
+    "author": "Angelika Baumann",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/photos/610400654",
+    "gbif": "https://www.gbif.org/occurrence/6130000605",
+    "note": "Fotografia de referência da espécie; não identifica cultivar.",
+    "file": "inputs/buffel.jpg",
+    "sha256": "1de0410f9dcd07235ca99b40c5147422e11cfd2d82b0656c02881355745561d2",
+    "retrieved_at": "2026-12-26",
+    "modified": false
+  },
+  {
+    "id": "maximus_tm",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605581546/original.jpg",
+    "author": "Damien Wallace",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://www.inaturalist.org/photos/605581546",
+    "gbif": "https://www.gbif.org/occurrence/5938618545",
+    "note": "Fotografia da espécie; não confirma o grupo ou a cultivar.",
+    "file": "inputs/maximus_tm.jpg",
+    "sha256": "68054c529866631597a6492571f3684119992a378614d7686875af4ecf54c667",
+    "retrieved_at": "2026-12-26",
+    "modified": false
+  },
+  {
+    "id": "humidicola",
+    "url": "https://jbrj-public-img.s3-sa-east-1.amazonaws.com/JPG/rbr/rbr/0/4/62/49/rbr00046249.jpg",
+    "author": "Universidade Federal Rural do Rio de Janeiro, Herbário RBR",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/5872067642",
+    "gbif": "https://www.gbif.org/occurrence/5872067642",
+    "note": "Exemplar de herbário RBR46249; referência botânica, sem identificação de cultivar.",
+    "file": "inputs/humidicola.jpg",
+    "sha256": "1fd4de9de3264341dddaa8734710f0412aba37d27e12f141de9de7d93617b066",
+    "retrieved_at": "2026-12-26",
+    "modified": false
+  }
+]
