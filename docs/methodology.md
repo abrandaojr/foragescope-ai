@@ -61,6 +61,10 @@ The default global view uses 250 km cells in EPSG:6933 and preserves missing sou
 
 The interface exposes an on-demand public-resource pathway to Future Seeds, ILRI and Genesys, plus a literature annotation on biological nitrification inhibition. No accession performance or emissions reduction is inferred from these links.
 
+## Online map
+
+The online map holds the source values of 408,151 cells in 178 areas: the world at 250 km and 177 countries and territories at their finest grid. The browser applies the same rules as the Python engine. A test compares both in 11 scenarios and 72,150 cells and finds no difference in classes, leading options, limiting factors or displayed values. Fourteen areas have no cell with all three inputs, mostly because the rainfall source stops at 50° N.
+
 ## Global platform, administrative reports and bounded assistant
 
 The global 250 km run has 1,403 complete-input cells, 71 selected cultivated-grassland cells and 766 missing-input cells. Reducing rainfall by 20% changes the leading profile or tie in 29 selected cells; all 29 cross the published 1,000 mm or 1,500 mm limit. The Kenya 10 km run has 5,830 complete cells, 197 selected and 106 missing; 22 selected cells change, 15 at 1,500 mm and 7 at 1,000 mm. The builder stops if a changed cell crosses no documented limit. Counts are not hectares or a statistically representative global pasture sample.
