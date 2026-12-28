@@ -86,20 +86,22 @@ The online map no longer uses the four profiles, the 2022 rainfall or the grids 
 | Variable | Source | Resolution and period |
 |---|---|---|
 | Grassland class | Global Pasture Watch, Parente et al. (2024), version 2 | 30 m, yearly from 2000 to 2024 |
-| Rainfall, mean temperature, coldest month, dry months | CHELSA 2.1, Karger et al. (2017) | 1 km, mean of 1981 to 2010 |
+| Rainfall, monthly temperature, coldest month | CHELSA 2.1, Karger et al. (2017) | 1 km, mean of 1981 to 2010 |
 | Soil pH in water, 0 to 30 cm | OpenLandMap soil database | 30 m on the map, 960 m overview in the area tables, 2020 to 2022 |
-| Growing ranges | Tropical Forages (Cook et al.) and FAO EcoCrop | 16 forages, `config/forages.json` |
+| Drainage, aluminum saturation, salinity, Vertisols | Harmonized World Soil Database 2.0, FAO and IIASA (2023) | 1 km map units, 0 to 40 cm |
+| Rain of the driest year in five, as a share of the mean | CHIRPS 3.0 | 5 km, 1991 to 2020 |
+| Growing ranges | Tropical Forages (Cook et al.), FAO EcoCrop and field studies of base temperature | 16 forages, `config/forages.json` |
 | Context layers | GPW cattle density, vegetation height and plant growth, GLC_FCS30D, HYDE 3.2 | 30 m to 10 km |
 
 ### Score
 
-Each forage has an outer lower limit, a main range and an outer upper limit for rainfall, mean temperature and pH. The factor scores 0 at and beyond the outer limits, 100 in the main range and in proportion between them. The coldest month must reach the published killing temperature plus 5 °C, and the number of months under 60 mm must not exceed the longest dry season published. Those two factors score 0 or 100. The lowest factor sets the score. A score of 60 or more counts as a fit. The page names the factor that alone rules a forage out on the largest area; several factors can do so in the same place, so their areas overlap.
+Each forage has an outer lower limit, a main range and an outer upper limit for rainfall, temperature of the growing months and pH. The factor scores 0 at and beyond the outer limits, 100 in the main range and in proportion between them. The coldest month must reach the published killing temperature plus 5 °C, and the number of dry months must not exceed the longest dry season published. Those two factors score 0 or 100. A month is dry when its rain in mm is below twice its temperature in °C. Growing months are not dry and have at least 5 °C; with fewer than three, the three wettest months are used. The soil scores the share of the land without a published obstacle for the forage. The reasons and tests for these choices are in `docs/calculation_review.md`. The lowest factor sets the score. A score of 60 or more counts as a fit. The page names the factor that alone rules a forage out on the largest area; several factors can do so in the same place, so their areas overlap.
 
-Rainfall and pH come from Tropical Forages when it gives a number, because its authors describe forage use. EcoCrop fills the gaps and supplies temperature. `config/forages.json` stores the source of every limit.
+Rainfall and pH come from Tropical Forages when it gives a number, because its authors describe forage use. EcoCrop fills the gaps and supplies temperature, except for the lower limit of seven grasses, which comes from field studies. `config/forages.json` stores the source of every limit.
 
 ### Areas
 
-`build_atlas_data.py pasture` counts all 30 m pixels of cultivated and natural or semi-natural grassland in cells of 0.008 degree (32 by 32 pixels). `countries` multiplies the counts by the pixel area on the sphere and adds them in classes of rainfall (2.5% wide), temperature (0.5 °C), coldest month (1 °C), dry months and pH (0.1). The world uses classes twice as wide for rainfall, temperature and pH. In Kenya, the shares were compared with a separate calculation cell by cell, without classes and the largest difference among the 16 forages was 1.0 percentage point. Open shrubland is excluded. Areas are pixel counts and are not adjusted for map error.
+`build_atlas_data.py pasture` counts all 30 m pixels of cultivated and natural or semi-natural grassland in cells of 0.008 degree (32 by 32 pixels). `countries` multiplies the counts by the pixel area on the sphere and adds them in classes of rainfall (2.5% wide), temperature (0.5 °C), coldest month (1 °C), dry months, pH (0.1) and soil class. A second table uses the rain of the driest year in five. The world uses classes twice as wide for rainfall, temperature and pH. In Kenya, the shares were compared with a separate calculation cell by cell, without classes and the largest difference among the 16 forages was 1.0 percentage point. Open shrubland is excluded. Areas are pixel counts and are not adjusted for map error.
 
 ### Test against field records
 

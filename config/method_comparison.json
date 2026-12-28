@@ -1,0 +1,241 @@
+{
+ "version 1": {
+  "mean_auc": 0.583,
+  "gain": 0.0,
+  "gain_95": [
+   0.0,
+   0.0
+  ],
+  "records_60": 0.476,
+  "background_60": 0.365,
+  "auc": {
+   "brizantha": 0.578,
+   "ciliaris": 0.653,
+   "clandestinus": 0.618,
+   "decumbens": 0.485,
+   "gayana": 0.617,
+   "gayanus": 0.534,
+   "guianensis": 0.599,
+   "humidicola": 0.593,
+   "leucocephala": 0.679,
+   "maximus": 0.555,
+   "nlemfuensis": 0.681,
+   "notatum": 0.645,
+   "pintoi": 0.496,
+   "pubescens": 0.536,
+   "purpureus": 0.576,
+   "ruziziensis": 0.48
+  }
+ },
+ "growing season, measured base": {
+  "mean_auc": 0.587,
+  "gain": 0.004,
+  "gain_95": [
+   0.001,
+   0.008
+  ],
+  "records_60": 0.496,
+  "background_60": 0.371,
+  "auc": {
+   "brizantha": 0.575,
+   "ciliaris": 0.659,
+   "clandestinus": 0.618,
+   "decumbens": 0.508,
+   "gayana": 0.616,
+   "gayanus": 0.55,
+   "guianensis": 0.6,
+   "humidicola": 0.6,
+   "leucocephala": 0.686,
+   "maximus": 0.557,
+   "nlemfuensis": 0.682,
+   "notatum": 0.643,
+   "pintoi": 0.496,
+   "pubescens": 0.536,
+   "purpureus": 0.578,
+   "ruziziensis": 0.486
+  }
+ },
+ "same, with soil": {
+  "mean_auc": 0.593,
+  "gain": 0.011,
+  "gain_95": [
+   -0.002,
+   0.021
+  ],
+  "records_60": 0.449,
+  "background_60": 0.332,
+  "auc": {
+   "brizantha": 0.591,
+   "ciliaris": 0.666,
+   "clandestinus": 0.621,
+   "decumbens": 0.555,
+   "gayana": 0.618,
+   "gayanus": 0.546,
+   "guianensis": 0.645,
+   "humidicola": 0.604,
+   "leucocephala": 0.673,
+   "maximus": 0.559,
+   "nlemfuensis": 0.662,
+   "notatum": 0.649,
+   "pintoi": 0.498,
+   "pubescens": 0.551,
+   "purpureus": 0.577,
+   "ruziziensis": 0.474
+  }
+ },
+ "dry month 2T": {
+  "mean_auc": 0.593,
+  "gain": 0.01,
+  "gain_95": [
+   0.004,
+   0.017
+  ],
+  "records_60": 0.505,
+  "background_60": 0.381,
+  "auc": {
+   "brizantha": 0.585,
+   "ciliaris": 0.659,
+   "clandestinus": 0.632,
+   "decumbens": 0.508,
+   "gayana": 0.661,
+   "gayanus": 0.551,
+   "guianensis": 0.599,
+   "humidicola": 0.596,
+   "leucocephala": 0.693,
+   "maximus": 0.57,
+   "nlemfuensis": 0.681,
+   "notatum": 0.647,
+   "pintoi": 0.494,
+   "pubescens": 0.542,
+   "purpureus": 0.577,
+   "ruziziensis": 0.487
+  }
+ },
+ "dry month 2T, drainage and clay": {
+  "mean_auc": 0.598,
+  "gain": 0.015,
+  "gain_95": [
+   0.005,
+   0.027
+  ],
+  "records_60": 0.46,
+  "background_60": 0.343,
+  "auc": {
+   "brizantha": 0.602,
+   "ciliaris": 0.666,
+   "clandestinus": 0.635,
+   "decumbens": 0.556,
+   "gayana": 0.657,
+   "gayanus": 0.546,
+   "guianensis": 0.649,
+   "humidicola": 0.599,
+   "leucocephala": 0.68,
+   "maximus": 0.571,
+   "nlemfuensis": 0.659,
+   "notatum": 0.652,
+   "pintoi": 0.496,
+   "pubescens": 0.556,
+   "purpureus": 0.576,
+   "ruziziensis": 0.47
+  }
+ },
+ "adopted": {
+  "mean_auc": 0.598,
+  "gain": 0.016,
+  "gain_95": [
+   0.005,
+   0.027
+  ],
+  "records_60": 0.457,
+  "background_60": 0.341,
+  "auc": {
+   "brizantha": 0.602,
+   "ciliaris": 0.666,
+   "clandestinus": 0.635,
+   "decumbens": 0.556,
+   "gayana": 0.657,
+   "gayanus": 0.547,
+   "guianensis": 0.648,
+   "humidicola": 0.599,
+   "leucocephala": 0.678,
+   "maximus": 0.571,
+   "nlemfuensis": 0.66,
+   "notatum": 0.653,
+   "pintoi": 0.496,
+   "pubescens": 0.556,
+   "purpureus": 0.576,
+   "ruziziensis": 0.472
+  }
+ },
+ "adopted, aluminum 10%": {
+  "mean_auc": 0.592,
+  "gain": 0.01,
+  "gain_95": [
+   -0.003,
+   0.022
+  ],
+  "records_60": 0.432,
+  "background_60": 0.324,
+  "auc": {
+   "brizantha": 0.602,
+   "ciliaris": 0.666,
+   "clandestinus": 0.635,
+   "decumbens": 0.556,
+   "gayana": 0.634,
+   "gayanus": 0.547,
+   "guianensis": 0.648,
+   "humidicola": 0.599,
+   "leucocephala": 0.606,
+   "maximus": 0.571,
+   "nlemfuensis": 0.66,
+   "notatum": 0.653,
+   "pintoi": 0.496,
+   "pubescens": 0.556,
+   "purpureus": 0.576,
+   "ruziziensis": 0.472
+  }
+ },
+ "yearly temperature, 2T, soil": {
+  "mean_auc": 0.594,
+  "gain": 0.011,
+  "gain_95": [
+   0.001,
+   0.022
+  ],
+  "records_60": 0.446,
+  "background_60": 0.338,
+  "auc": {
+   "brizantha": 0.607,
+   "ciliaris": 0.662,
+   "clandestinus": 0.636,
+   "decumbens": 0.513,
+   "gayana": 0.658,
+   "gayanus": 0.539,
+   "guianensis": 0.646,
+   "humidicola": 0.595,
+   "leucocephala": 0.68,
+   "maximus": 0.568,
+   "nlemfuensis": 0.659,
+   "notatum": 0.651,
+   "pintoi": 0.496,
+   "pubescens": 0.556,
+   "purpureus": 0.575,
+   "ruziziensis": 0.465
+  }
+ },
+ "held_out": {
+  "mean_gain": 0.013,
+  "range_95": [
+   0.002,
+   0.023
+  ],
+  "times_chosen": {
+   "adopted": 125,
+   "dry month 2T, drainage and clay": 30,
+   "dry month 2T": 28,
+   "same, with soil": 10,
+   "yearly temperature, 2T, soil": 5,
+   "adopted, aluminum 10%": 2
+  }
+ }
+}

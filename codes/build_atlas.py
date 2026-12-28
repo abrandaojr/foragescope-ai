@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "work/pages"
 LEAFLET = ROOT.parents[2] / "shared/web_components/leaflet"
-DATA = ["climate", "country", "climate.json", "grass", "grass.json", "cogs.json", "places.json", "borders.json", "countries.json", "forages.json"]
+DATA = ["climate", "country", "climate.json", "grass", "grass.json", "ground", "ground.json", "soils.json", "cogs.json", "places.json", "borders.json", "countries.json", "forages.json"]
 
 
 def build():

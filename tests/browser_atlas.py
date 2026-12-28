@@ -38,6 +38,8 @@ def run(browser, url, width, height, touch):
     page.evaluate("()=>{const s=document.querySelector('#s-rain');s.value=-30;s.dispatchEvent(new Event('input'))}"); settled(page)
     assert "30% less rain" in text("#headline") and text("#headline") != before
     page.select_option("#layer", "change"); settled(page); shot("change")
+    page.click("#dry-year"); page.wait_for_selector("#dry-year[aria-pressed=true]", timeout=WAIT); settled(page); shot("dryyear")
+    assert "driest year in five" in text("#headline") and text("#headline") != before
     page.click("#reset"); page.locator("[data-forage=ciliaris]").click(); settled(page)
     assert "uffel grass" in text("#headline") and page.locator(".factor svg").count() == 3; shot("buffel")
     page.locator("#detail").scroll_into_view_if_needed(); page.wait_for_timeout(300); shot("detail")

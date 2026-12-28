@@ -1,7 +1,7 @@
 /* Reads 1 km climate tiles from this site and 30 m archives from OpenGeoHub, scores the forages and paints map tiles. */
 importScripts('rules.js');
 const STEP30 = .00025;
-let local, cogs, profiles, threshold, luts = {}, lutKey = '';
+let local, cogs, soils, empty, profiles, threshold, luts = {}, lutKey = '';
 const cache = new Map(), LIMIT = 90;
 
 function remember(key, make) {
@@ -89,7 +89,8 @@ function prepare(change) {
   return lutKey = key, luts = Object.fromEntries(profiles.map(p => [p.id, {
     rain: table(3000, i => rangeScore(i * 5 * (1 + change.rain / 100), p.rain)), temp: table(700, i => rangeScore((i - 400) * .2 + change.temp, p.temp)),
     cold: table(300, i => p.cold === null || (i - 200) * .5 + change.temp >= p.cold ? 100 : 0), dry: table(13, i => p.dry === null || i <= p.dry ? 100 : 0),
-    ph: table(141, i => rangeScore(Math.max(0, Math.min(14, i / 10 + change.ph)), p.ph))}]));
+    ph: table(141, i => rangeScore(Math.max(0, Math.min(14, i / 10 + change.ph)), p.ph)),
+    soil: Float32Array.from(soils.scores, row => row[soils.forages.indexOf(p.id)])}]));
 }
 const clampTo = (v, n) => v < 0 ? 0 : v >= n ? n - 1 : v;
 
@@ -124,17 +125,17 @@ async function paint({z, x, y, n, view, fine}) {
     }
     return image;
   }
-  const [grass, land, soil] = await Promise.all([sample(fine ? 'gpw2024' : 'grass', west, lats, step), sample('climate', west, lats, step), sample(fine ? 'ph' : 'grass', west, lats, step)]);
+  const [ground, grass, land, soil] = await Promise.all([sample('ground', west, lats, step), sample(fine ? 'gpw2024' : 'grass', west, lats, step), sample('climate', west, lats, step), sample(fine ? 'ph' : 'grass', west, lats, step)]);
   const now = prepare(view.change), still = {rain: 0, temp: 0, ph: 0};
   const nowTables = profiles.map(p => now[p.id]); let before = null;
   if (view.kind === 'change') { before = prepare(still); before = profiles.map(p => before[p.id]); prepare(view.change); }
   const only = view.forage ? profiles.findIndex(p => p.id === view.forage) : -1;
   const wants = view.cover === 'both' ? v => v === 1 || v === 2 : view.cover === 'cultivated' ? v => v === 1 : v => v === 2;
-  const total = (tables, r, t, c, d, h) => {
+  const total = (tables, r, t, c, d, h, g) => {
     let fits = 0;
     for (let p = only < 0 ? 0 : only; p < (only < 0 ? tables.length : only + 1); p++) {
       const L = tables[p];
-      if (L.rain[r] >= threshold && L.temp[t] >= threshold && L.cold[c] >= threshold && L.dry[d] >= threshold && L.ph[h] >= threshold) fits++;
+      if (L.rain[r] >= threshold && L.temp[t] >= threshold && L.cold[c] >= threshold && L.dry[d] >= threshold && L.ph[h] >= threshold && L.soil[g] >= threshold) fits++;
     }
     return fits;
   };
@@ -146,13 +147,13 @@ async function paint({z, x, y, n, view, fine}) {
       if (share < 10) continue;
       ink = 60 + Math.min(195, share * .3);
     }
-    const rain = pick(land, 'rain', i, j), ph = pick(soil, fine ? null : 'ph', i, j);
-    if (rain === null || rain === -999 || ph === null || ph === 255 || ph === -999) { put(k, [125, 125, 134], ink); continue; }
-    const r = clampTo(rain, 3000), t = clampTo(pick(land, 'temp', i, j) + 400, 700), c = clampTo(pick(land, 'cold', i, j) + 200, 300), d = clampTo(pick(land, 'dry', i, j), 13), h = clampTo(ph, 141);
+    const kind = pick(ground, 'soil', i, j), rain = pick(land, 'rain', i, j), ph = pick(soil, fine ? null : 'ph', i, j);
+    if (rain === null || rain === -999 || ph === null || ph === 255 || ph === -999 || kind === null || kind < 0 || kind === empty) { put(k, [125, 125, 134], ink); continue; }
+    const left = view.change.dryYear ? pick(ground, 'share', i, j) : 100, r0 = clampTo(rain, 3000), r = left >= 0 && left < 100 ? Math.round(r0 * left / 100) : r0, t = clampTo(pick(land, 'temp', i, j) + 400, 700), c = clampTo(pick(land, 'cold', i, j) + 200, 300), d = clampTo(pick(land, 'dry', i, j), 13), h = clampTo(ph, 141);
     let cls;
-    if (view.kind === 'change') { const diff = total(nowTables, r, t, c, d, h) - total(before, r, t, c, d, h); cls = diff < 0 ? 0 : diff > 0 ? 2 : 1; }
-    else if (only >= 0) { const L = nowTables[only], s = Math.min(L.rain[r], L.temp[t], L.cold[c], L.dry[d], L.ph[h]); cls = s === 0 ? 0 : s < 40 ? 1 : s < 60 ? 2 : s < 80 ? 3 : 4; }
-    else { const f = total(nowTables, r, t, c, d, h); cls = f === 0 ? 0 : f < 4 ? 1 : f < 7 ? 2 : f < 10 ? 3 : 4; }
+    if (view.kind === 'change') { const diff = total(nowTables, r, t, c, d, h, kind) - total(before, r0, t, c, d, h, kind); cls = diff < 0 ? 0 : diff > 0 ? 2 : 1; }
+    else if (only >= 0) { const L = nowTables[only], s = Math.min(L.rain[r], L.temp[t], L.cold[c], L.dry[d], L.ph[h], L.soil[kind]); cls = s === 0 ? 0 : s < 40 ? 1 : s < 60 ? 2 : s < 80 ? 3 : 4; }
+    else { const f = total(nowTables, r, t, c, d, h, kind); cls = f === 0 ? 0 : f < 4 ? 1 : f < 7 ? 2 : f < 10 ? 3 : 4; }
     put(k, colors[cls], ink);
   }
   return image;
@@ -162,10 +163,11 @@ async function paint({z, x, y, n, view, fine}) {
 async function probe({lat, lon, year, fine}) {
   const at = async (source, plane, step) => { const s = await sample(source, lon - step / 2, [lat], step); return plane ? plane.map(p => pick(s, p, 0, 0)) : pick(s, null, 0, 0); };
   if (!fine) {
-    const [cl, near] = await Promise.all([at('climate', local.climate.planes, STEP30), at('grass', local.grass.planes, STEP30)]);
+    const [ground, cl, near] = await Promise.all([at('ground', local.ground.planes, STEP30), at('climate', local.climate.planes, STEP30), at('grass', local.grass.planes, STEP30)]);
     if (cl[0] === null || cl[0] === -999) return null;
     const v = Object.fromEntries(local.climate.planes.map((p, i) => [p, cl[i] * local.climate.scale[i]]));
-    return {...v, cattle: v.cattle < 0 ? null : v.cattle, ph: near[2] === null || near[2] === -999 ? null : near[2] / 10, share: Math.max(0, near[0]) / 10 + Math.max(0, near[1]) / 10};
+    const known = ground[0] !== null && ground[0] >= 0 && ground[0] !== empty;
+    return {...v, share: ground[1] >= 0 && ground[1] !== null ? ground[1] / 100 : 1, soil: known ? Object.fromEntries(soils.forages.map((id, i) => [id, soils.scores[ground[0]][i]])) : null, cattle: v.cattle < 0 ? null : v.cattle, ph: near[2] === null || near[2] === -999 ? null : near[2] / 10, grassland: Math.max(0, near[0]) / 10 + Math.max(0, near[1]) / 10};
   }
   const [grass, ph, height, gpp] = await Promise.all([at('gpw' + year, null, STEP30), at('ph', null, STEP30), at('height', null, STEP30), at('gpp', null, STEP30)]);
   return {ph: ph === null || ph === 255 ? null : ph / 10, grass, height: height === null || height < 0 ? null : height / 10, gpp: gpp === null || gpp >= 65000 ? null : gpp * .86};
@@ -175,9 +177,9 @@ let newest = 0;
 onmessage = async ({data: m}) => {
   try {
     if (m.type === 'start') {
-      const [climate, grass, index] = await Promise.all(['climate', 'grass', 'cogs'].map(u => fetch(`data/${u}.json`).then(r => r.json())));
-      local = {climate, grass}; cogs = index;
-      for (const set of [climate, grass]) set.names = new Set(set.tiles); ({profiles, threshold} = m);
+      const [climate, grass, ground, index, classes] = await Promise.all(['climate', 'grass', 'ground', 'cogs', 'soils'].map(u => fetch(`data/${u}.json`).then(r => r.json())));
+      local = {climate, grass, ground}; cogs = index; soils = classes; empty = classes.scores.findIndex(row => row[0] < 0);
+      for (const set of [climate, grass, ground]) set.names = new Set(set.tiles); ({profiles, threshold} = m);
       return postMessage({id: m.id, value: true});
     }
     if (m.type === 'round') { newest = m.round; return; }

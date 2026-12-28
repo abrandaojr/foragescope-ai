@@ -1,14 +1,14 @@
 # ForageScope AI
 
-ForageScope AI compares the rainfall, temperature, dry season, frost and soil pH of the world's grasslands with the published growing ranges of 16 tropical forages.
+ForageScope AI compares the rainfall, temperature, dry season, frost, soil pH, drainage, aluminum and salinity of the world's grasslands with the published growing ranges of 16 tropical forages.
 
 **[Open the online atlas](https://abrandaojr.github.io/foragescope-ai/)** or go straight to a country, such as [Kenya](https://abrandaojr.github.io/foragescope-ai/#KEN).
 
-Buffel grass fits 75% of the 26 million hectares of grassland mapped in Kenya in 2024. With 30% less rain the share rises to 84%.
+Buffel grass fits 62% of the 26 million hectares of grassland mapped in Kenya in 2024. With 30% less rain the share rises to 69%.
 
-> **Prototype.** No agronomist has reviewed the ranges and no field trial has tested the results. Compared with 16,426 places where GBIF records the forages, a place with a record outscores random grassland of the same country 59 times in 100, and 8 of the 16 forages do not clearly beat chance. Do not use the output as planting advice.
+> **Prototype.** No agronomist has reviewed the ranges and no field trial has tested the results. Compared with 14,950 places where GBIF records the forages, a place with a record outscores random grassland of the same country 60 times in 100, and 7 of the 16 forages do not clearly beat chance. Do not use the output as planting advice.
 
-The method is in [docs/methodology.md](docs/methodology.md) and the comparison with earlier tools in [docs/related_projects.md](docs/related_projects.md). The atlas code is in `codes/atlas` and its data steps in `codes/build_atlas_data.py`. Large source files are not in the repository; the scripts and `vendor/shared/forage_environment/sources.json` give their addresses.
+The method is in [docs/methodology.md](docs/methodology.md), its review against the literature in [docs/calculation_review.md](docs/calculation_review.md) and the comparison with earlier tools in [docs/related_projects.md](docs/related_projects.md). The atlas code is in `codes/atlas` and its data steps in `codes/build_atlas_data.py`. Large source files are not in the repository; the scripts and `vendor/shared/forage_environment/sources.json` give their addresses.
 
 # Local application
 
@@ -81,6 +81,8 @@ The 48 tests cover the rules, the grids, the reports, the map guide and the HTTP
 |---|---|---|
 | [CHIRPS v2.0](https://doi.org/10.1038/sdata.2015.66), Funk et al. (2015) | Rainfall, 2022 | Public domain |
 | [SoilGrids 2.0](https://doi.org/10.5194/soil-7-217-2021), Poggio et al. (2021) | Soil pH, 0 to 5 cm | CC BY 4.0 |
+| [Harmonized World Soil Database 2.0](https://doi.org/10.4060/cc3823en), FAO and IIASA (2023) | Drainage, aluminum, salinity and clay in the atlas, changed into scores | CC BY-NC-SA 3.0 IGO, noncommercial; the derived scores keep these terms |
+| [CHIRPS 3.0](https://doi.org/10.15780/G2JQ0P), Climate Hazards Center | Rain of the driest year in five, 1991 to 2020, in the atlas | See the provider |
 | [Global Pasture Watch v1](https://doi.org/10.1038/s41597-024-04139-6), Parente et al. (2024) | Grassland class, 2022, provider overview | CC BY 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com/) | Country and administrative outlines | Public domain |
 | [geoBoundaries](https://www.geoboundaries.org/) | Kenya counties | Public domain |

@@ -5,7 +5,10 @@
   grass      the same shares and soil pH as 2 km browser tiles (needs pasture)
   cogs       byte index of the remote 30 m archives that the browser reads directly
   places     country outlines, names and towns
-  countries  pasture area of each country by climate and soil (needs climate, pasture and places)
+  season     growing-season temperature, dry months, share of the rain left in a dry year and soil unit, 1 km
+  ground     soil class and dry-year share as browser tiles (needs season and build_soil_scores.py)
+  countries  pasture area of each country by climate and soil (needs climate, pasture, places and ground)
+  dryyear    the same areas with the rain of the driest year in five
 
 Inputs are listed in shared/forage_environment/sources.json.
 """
@@ -13,6 +16,7 @@ import json
 import os
 import struct
 import sys
+import zipfile
 import zlib
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -114,8 +118,60 @@ def pyramid(name, planes, scale, coarser, first=0):
     (SITE / f"{name}.json").write_text(json.dumps({"planes": list(planes), "scale": scale, "step": STEP, "north": NORTH, "size": TILE, "levels": 6, "first": first, "tiles": listing}, separators=(",", ":")))
 
 
+GROW_C = 5  # a growing month is not dry and is at least this warm, as in the growing period of GAEZ
+
+
+def season_grids():
+    """Mean temperature of the growing months, dry months, rain of the driest year in five as a share of the mean, soil unit of HWSD 2.
+
+    A month is dry when its rain in mm is below twice its temperature in degrees Celsius (Bagnouls and Gaussen, 1953).
+    """
+    cache = READY / "season_1km.npz"
+    if cache.exists():
+        return cache
+    out = {name: np.zeros((ROWS, COLS), "int16") for name in ("growing", "dry", "share", "unit")}
+    files = sorted((RAW / "chirps_annual").glob("chirps-v3.0.*.tif"))
+    assert len(files) == 30, len(files)
+    with rasterio.open(files[0]) as s:
+        years, t = np.stack([rasterio.open(f).read(1) for f in files]), s.transform
+    years[years < 0] = np.nan
+    mean = years.mean(0)
+    # Below 20 mm a year the ratio of two small numbers has no meaning.
+    ratio = np.where(mean >= 20, np.quantile(years, .2, axis=0) / mean, np.nan).astype("float32")
+    del years
+    cx = np.floor((-180 + (np.arange(COLS) + .5) * STEP - t.c) / t.a).astype(int) % ratio.shape[1]
+    for row in range(0, ROWS, BAND):
+        at = slice(row, row + BAND)
+        total, months = np.zeros((BAND, COLS), "float32"), np.zeros((BAND, COLS), "int8")
+        wettest = np.full((3, BAND, COLS), -1, "float32"); heat = np.zeros((3, BAND, COLS), "float32")
+        for m in range(1, 13):
+            rain, temp = chelsa(f"pr_{m:02d}", row), chelsa(f"tas_{m:02d}", row) - np.float32(273.15)
+            wet = rain >= 2 * temp
+            out["dry"][at] += ~wet
+            grows = wet & (temp >= GROW_C)
+            total += np.where(grows, temp, 0); months += grows
+            for k in range(3):
+                higher = rain > wettest[k]
+                wettest[k], rain = np.where(higher, rain, wettest[k]), np.where(higher, wettest[k], rain)
+                heat[k], temp = np.where(higher, temp, heat[k]), np.where(higher, heat[k], temp)
+        out["growing"][at] = np.round(np.where(months >= 3, total / np.maximum(months, 1), heat.mean(0)) * 5)
+        cy = np.floor((t.f - (NORTH - (np.arange(row, row + BAND) + .5) * STEP)) / -t.e).astype(int)
+        inside = (cy >= 0) & (cy < ratio.shape[0])
+        r = np.where(inside[:, None], ratio[np.clip(cy, 0, ratio.shape[0] - 1)][:, cx], np.nan)
+        out["share"][at] = np.where(np.isfinite(r), np.round(np.minimum(np.nan_to_num(r), 1) * 100), -999)
+    units = np.frombuffer(zipfile.ZipFile(RAW / "hwsd_v2/HWSD2_RASTER.zip").read("HWSD2.bil"), "<u2").reshape(21600, COLS)[(90 - NORTH) * 120:(90 - SOUTH) * 120]
+    # Units are numbered again from 0 so that they fit in 16 bits.
+    known = np.unique(units); known = known[known < 65535]
+    np.save(READY / "hwsd2_units.npy", known)
+    out["unit"][:] = np.where(units < 65535, np.searchsorted(known, units), -999)
+    np.savez(cache, **out)
+    return cache
+
+
 def climate():
     grid = climate_grids()
+    with np.load(season_grids()) as z:
+        grid["temp"], grid["dry"] = z["growing"], z["dry"]
     sea = grid["land"] == 0
     for name in PLANES:
         grid[name][sea] = -999
@@ -125,6 +181,32 @@ def climate():
         f = 2 ** level
         return grid[name][f // 2::f, f // 2::f]
     pyramid("climate", PLANES, [5, .2, .5, 1, 1], coarser)
+
+
+def soil_classes():
+    """Units with the same rounded scores for the 16 forages form one class; the last class has no soil data."""
+    scores = np.load(READY / "hwsd2_unit_scores.npy")
+    rows, unit = np.unique(np.nan_to_num(np.round(scores), nan=-1).astype("int16"), axis=0, return_inverse=True)
+    return rows, unit.ravel().astype("int16")
+
+
+def ground():
+    rows, of_unit = soil_classes()
+    with np.load(season_grids()) as z:
+        unit, share = z["unit"], z["share"]
+    grid = {"soil": np.where(unit >= 0, of_unit[np.maximum(unit, 0)], -999).astype("int16"), "share": share}
+    del unit
+    with np.load(READY / "climate_1km.npz") as z:
+        sea = z["land"] == 0
+    for name in grid:
+        grid[name][sea] = -999
+
+    def coarser(name, level):
+        f = 2 ** level
+        return grid[name][f // 2::f, f // 2::f]
+    pyramid("ground", ["soil", "share"], [1, 1], coarser)
+    order = [p["id"] for p in json.loads((ROOT / "config/forages.json").read_text())["profiles"]]
+    (SITE / "soils.json").write_text(json.dumps({"forages": order, "scores": rows.tolist()}, separators=(",", ":")))
 
 
 def grass():
@@ -293,7 +375,7 @@ def places():
 RAIN = 1.0254
 
 
-def countries():
+def countries(dry_year=False):
     """Add the grassland of each country in climate and soil classes, one band of rows at a time to keep memory low."""
     frame = country_frame()
     source = rasterio.open(READY / "gpw_2024_pixels_per_cell_0008deg.tif")
@@ -303,7 +385,11 @@ def countries():
         shift = round((t.c - s.transform.c) / CELL)
         soil = s.read(1, window=Window(shift, 0, width, height), boundless=True, fill_value=255)
     with np.load(READY / "climate_1km.npz") as z:
-        grid = {k: z[k] for k in ("rain", "temp", "cold", "dry")}
+        grid = {k: z[k] for k in ("rain", "cold")}
+    with np.load(season_grids()) as z:
+        grid |= {"temp": z["growing"], "dry": z["dry"], "share": z["share"], "unit": z["unit"]}
+    classes, of_unit = soil_classes()
+    empty = int(np.nonzero(classes[:, 0] < 0)[0][0])
     x = np.clip(((t.c + (np.arange(width) + .5) * CELL + 180) / STEP).astype(int), 0, COLS - 1)
 
     def add(key, a, b):
@@ -322,42 +408,48 @@ def countries():
         at = np.clip(((NORTH - lat) / STEP).astype(int), 0, ROWS - 1), x[c]
         nation = code[row + r, c].astype("int64")
         cells += np.bincount(nation, minlength=len(cells))
-        rain = np.round(np.log(np.clip(grid["rain"][at] * 5., 20, 12000) / 20) / np.log(RAIN)).astype("int64")
+        left = grid["share"][at]
+        mm = grid["rain"][at] * 5. * (np.where(left >= 0, left, 100) / 100 if dry_year else 1)
+        unit = grid["unit"][at]
+        ground = np.where(unit >= 0, of_unit[np.maximum(unit, 0)], empty).astype("int64")
+        rain = np.round(np.log(np.clip(mm, 20, 12000) / 20) / np.log(RAIN)).astype("int64")
         temp = np.round(grid["temp"][at] * .4).astype("int64") + 100
         cold = np.clip(np.floor(grid["cold"][at] * .5), -8, 14).astype("int64") + 8
-        key = ((((nation * 256 + rain) * 256 + temp) * 32 + cold) * 16 + grid["dry"][at]) * 256 + soil[row + r, c]
+        key = (((((nation * 256 + rain) * 256 + temp) * 32 + cold) * 16 + grid["dry"][at]) * 256 + soil[row + r, c]) * 4096 + ground
         parts.append(add(key, pixels[0, r, c] * pixel, pixels[1, r, c] * pixel))
     source.close()
     key, cultivated, natural = add(*(np.concatenate(p) for p in zip(*parts)))
     out, totals, size = SITE / "country", {}, 0
     out.mkdir(parents=True, exist_ok=True)
-    # Bits of the key: country, rainfall 8, temperature 8, coldest month 5, dry months 4, pH 8.
-    nation, ph = key >> 33, key & 255
-    fields = [key >> 25 & 255, key >> 17 & 255, key >> 12 & 31, key >> 8 & 15, ph]
+    # Bits of the key: country, rainfall 8, temperature 8, coldest month 5, dry months 4, pH 8, soil class 12.
+    nation, ph, ground = key >> 45, key >> 12 & 255, key & 4095
+    fields = [key >> 37 & 255, key >> 29 & 255, key >> 24 & 31, key >> 20 & 15, ph, ground]
+    known_soil = (ph < 255) & (ground != empty)
 
     def table(name, mask, coarse):
-        q, known = 2 if coarse else 1, mask & (ph < 255)
-        rain, temp, cold, dry, soil_ph = (f[known] for f in fields)
-        joined = ((((rain // q * q) * 256 + temp // q * q) * 32 + cold) * 16 + dry) * 256 + soil_ph // q * q
+        q, known = 2 if coarse else 1, mask & known_soil
+        rain, temp, cold, dry, soil_ph, kind = (f[known] for f in fields)
+        joined = (((((rain // q * q) * 256 + temp // q * q) * 32 + cold) * 16 + dry) * 256 + soil_ph // q * q) * 4096 + kind
         unique, a, b = add(joined, cultivated[known], natural[known])
         keep = a + b >= (a + b).sum() * 1e-8
         unique, a, b = unique[keep], a[keep], b[keep]
-        ints = np.stack([unique >> 25, unique >> 17 & 255, unique >> 12 & 31, unique >> 8 & 15, unique & 255]).astype("uint8")
+        ints = np.stack([unique >> 37, unique >> 29 & 255, unique >> 24 & 31, unique >> 20 & 15, unique >> 12 & 255, unique & 255, unique >> 8 & 15]).astype("uint8")
         packed = zlib.compressobj(9, zlib.DEFLATED, 31)
         data = packed.compress(ints.tobytes() + a.astype("<f4").tobytes() + b.astype("<f4").tobytes()) + packed.flush()
-        (out / f"{name}.bin").write_bytes(data)
+        (out / f"{name}{'_dry' if dry_year else ''}.bin").write_bytes(data)
         # Cultivated, natural and without soil data, in hectares; classes; class width.
-        totals[name] = [round(float(cultivated[mask].sum())), round(float(natural[mask].sum())), round(float((cultivated + natural)[mask & (ph == 255)].sum())), len(unique), q]
+        totals[name] = [round(float(cultivated[mask].sum())), round(float(natural[mask].sum())), round(float((cultivated + natural)[mask & ~known_soil].sum())), len(unique), q]
         return len(data)
     for i, name in enumerate(frame.adm0_a3):
         if cells[i + 1]:
             size += table(name, nation == i + 1, False)
     size += table("WORLD", nation > 0, True)
-    (SITE / "countries.json").write_text(json.dumps({"rain_base": RAIN, "totals": totals}, separators=(",", ":")))
+    if not dry_year:
+        (SITE / "countries.json").write_text(json.dumps({"rain_base": RAIN, "totals": totals}, separators=(",", ":")))
     print("countries", len(totals), size // 1000, "kB; WORLD", totals["WORLD"], "KEN", totals.get("KEN"), "BRA", totals.get("BRA"), "outside any country (ha)", round(float((cultivated + natural)[nation == 0].sum())))
 
 
 if __name__ == "__main__":
     SITE.mkdir(parents=True, exist_ok=True)
     for part in sys.argv[1:]:
-        {"climate": climate, "pasture": pasture, "grass": grass, "cogs": cogs, "places": places, "countries": countries}[part]()
+        {"climate": climate, "pasture": pasture, "grass": grass, "cogs": cogs, "season": season_grids, "places": places, "countries": countries, "dryyear": lambda: countries(True), "ground": ground}[part]()

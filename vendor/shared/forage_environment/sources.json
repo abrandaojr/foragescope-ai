@@ -160,6 +160,349 @@
       "sha256": "5f9a0d3bd447beffab0f6e929e7cba2eab7cf26476f16688bdf80c472edd0c17",
       "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
       "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/hwsd_v2/HWSD2_DB.zip",
+      "bytes": 9304008,
+      "sha256": "6c69e09137a8150f53c8a893fe3e4426d6b5cceb635c00378b54b7d64a9736c0",
+      "source": "https://s3.eu-west-1.amazonaws.com/data.gaezdev.aws.fao.org/HWSD/HWSD2_DB.zip",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/hwsd_v2/HWSD2_RASTER.zip",
+      "bytes": 22439811,
+      "sha256": "55612130174f228f48d0691a2e01ab92150617dfd0d6605e65e3619eb5c123d8",
+      "source": "https://s3.eu-west-1.amazonaws.com/data.gaezdev.aws.fao.org/HWSD/HWSD2_RASTER.zip",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/forage_adaptation_papers_semantic_scholar.json",
+      "bytes": 11550104,
+      "sha256": "6eb11f51a869815ea66884586ee1734bd25e022d251911a9d79ddceaf14e8ac9",
+      "source": "https://api.semanticscholar.org/graph/v1/paper/search/bulk",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "outputs/season_1km.npz",
+      "bytes": 5474305088,
+      "sha256": "f672df064b5091f0ce07fdfb825e245e220d03061cf7cd57731f78d997c09120",
+      "source": "codes/build_atlas_data.py season",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "outputs/hwsd2_layers_0_40cm.parquet",
+      "bytes": 1285991,
+      "sha256": "8f995e18becf7530823fadfb1d7a5cec562494e66f552bd55515f5181ffab266",
+      "source": "codes/build_soil_scores.py",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "outputs/hwsd2_unit_scores.npy",
+      "bytes": 1885376,
+      "sha256": "98934a654d06832a2bb603cd52a61048b8dc4e49b9166d4ad1a6981adc6d2b06",
+      "source": "codes/build_soil_scores.py",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "outputs/hwsd2_units.npy",
+      "bytes": 59042,
+      "sha256": "a0760ba47566ca1ae8285a7402d369bfc564a95d031a80b8968f68464d45eeaf",
+      "source": "codes/build_atlas_data.py season",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1991.tif",
+      "bytes": 23792016,
+      "sha256": "7e63e1ad3e08d0f87cd8c2960f12b92ced10ed7abfa00a55115bc9f92618d13a",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1991.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1992.tif",
+      "bytes": 23790038,
+      "sha256": "27a275a8a828b29d345ec6ef4bbbb15fda5a721d316b58e62c5e87e42a5fb68d",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1992.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1993.tif",
+      "bytes": 23777812,
+      "sha256": "5a85f6ac5e9632d58fac15b1f8d3039652f736904ae49fa6df73c273478dce78",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1993.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1994.tif",
+      "bytes": 23831898,
+      "sha256": "922921913e71ea7179c4efd7c2aaf279cae3ed9b9bcfa85a77130a6aa1858834",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1994.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1995.tif",
+      "bytes": 23803870,
+      "sha256": "cca6b4ffdd0da36aed406a38f4734aa9c7e85e9bb8324bb2deb6f084ea4b96e0",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1995.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1996.tif",
+      "bytes": 23841958,
+      "sha256": "efd41198ab3c8d5b9329d738bc0c3b982511d290ddd3e19908e9b7f532bb95e4",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1996.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1997.tif",
+      "bytes": 23741620,
+      "sha256": "6e28820e0def9079499c983f568e37e5dac93161840de6da715982b1fd10cb28",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1997.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1998.tif",
+      "bytes": 23782652,
+      "sha256": "19c4771c40cf92f133eca57409cd7916481283be17450492d66b63d45ce88d2e",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1998.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.1999.tif",
+      "bytes": 23782114,
+      "sha256": "5702c9a32aaf5837a6f7ade85affdab0f4ca8e0feeb26e9e741a8224bdf9a24a",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.1999.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2000.tif",
+      "bytes": 23741646,
+      "sha256": "01f783105bc7dc0ad273b5dd67f2fbc546b28aca387537cabfef4e8efd402fee",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2000.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2001.tif",
+      "bytes": 23750310,
+      "sha256": "a6fa302ad073a50177b8c9d001e7b99fe1d6e692d80084d275f6c6025a7e4e68",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2001.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2002.tif",
+      "bytes": 23770806,
+      "sha256": "b8b4d15db2434a75d76446cd8eae7955a8bc0341737edb48258fb9e7edd5a333",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2002.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2003.tif",
+      "bytes": 23730316,
+      "sha256": "f678a617e0beeda1f74dea361109a328e8e8584ffb2912328073b54de53567e5",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2003.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2004.tif",
+      "bytes": 23721202,
+      "sha256": "5b9624f916b681146cef7961123219e35080ec99e6f528d081214c22502df20d",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2004.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2005.tif",
+      "bytes": 23702518,
+      "sha256": "98bc59a429b7b3d2b91b062a0f83359eab186883bfc390fd826132f64d7e2afa",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2005.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2006.tif",
+      "bytes": 23690126,
+      "sha256": "6db171ae42cfc14413a5f84bc5277fee66e76ebcfafd39f82a2f3274af1bb270",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2006.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2007.tif",
+      "bytes": 23723574,
+      "sha256": "3dc8eb3ab1ad5e5dd75cb7bb960e3e41eb02a586b329c587fd4b4bd9e1deef93",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2007.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2008.tif",
+      "bytes": 23746024,
+      "sha256": "3877386d8bd516e776395fe6fe45851d2c889b95a05605aa64192a3d3f13a115",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2008.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2009.tif",
+      "bytes": 23747164,
+      "sha256": "38c2721558deac29d24f757c13b70f8ad8ee00810377ccac9a3c51602ccc9db8",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2009.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2010.tif",
+      "bytes": 23686892,
+      "sha256": "a898b679f2e7ef095adfa7f2f283bf76c45699ba2744044b3a056caabc29b07d",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2010.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2011.tif",
+      "bytes": 23757668,
+      "sha256": "eb242906d606ab586aea0bf8c229e0e597d0b7a1e2fb28e64c65bc61dcdc07f4",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2011.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2012.tif",
+      "bytes": 23730248,
+      "sha256": "85674645fbfcfc4902b8c56c91add7d5a14ae13d47e3af27e60ce3b6695f5fe3",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2012.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2013.tif",
+      "bytes": 23744444,
+      "sha256": "4efcdfc31403f3a1fcfa7efaeeb70153a65787b6a11338bbfd5c9d09fb4ceaba",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2013.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2014.tif",
+      "bytes": 23730308,
+      "sha256": "2892edfc15bf5e57529cc49f05887fa3ba1a243f5c55e93d79ab1dbfb6465478",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2014.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2015.tif",
+      "bytes": 23753182,
+      "sha256": "b0c71ea1ed2230aba9f81910d73d0a8070344c787b3d98c4ac68c46ad867c523",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2015.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2016.tif",
+      "bytes": 23715036,
+      "sha256": "ccab461a44d1587547df9fadb049a1c2541d273752919f91275fd2da94681fe6",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2016.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2017.tif",
+      "bytes": 23733834,
+      "sha256": "ddde1524d90f47e661be8fa45a3d4e70111ab8c7eadf21c18780bac6a733d2e1",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2017.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2018.tif",
+      "bytes": 23729568,
+      "sha256": "52536cb7f3e06830bcbbafd9f5a5fdd65f50167baecb22ddacdca8d67d43acab",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2018.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2019.tif",
+      "bytes": 23758464,
+      "sha256": "d6fb696c4a8d9836ecde4636f073ed14c17128b73b52bddb2348222799d0efd3",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2019.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chirps_annual/chirps-v3.0.2020.tif",
+      "bytes": 23791738,
+      "sha256": "95bd8b775ac6ab9480a287518ee42add291055f0b2ff4ab86fa0576faa11b478",
+      "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/global/tifs/chirps-v3.0.2020.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_01_1981-2010_V.2.1.tif",
+      "bytes": 112746573,
+      "sha256": "3432e54a0429bc98366db9ebd948a11f254984f0622ec50b0cd3b67b2c96b29b",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_02_1981-2010_V.2.1.tif",
+      "bytes": 113774835,
+      "sha256": "861296759e47f493bc0a7c7697a8a7cef738ee7056f44fa2c1e266472a4786c1",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_03_1981-2010_V.2.1.tif",
+      "bytes": 116462668,
+      "sha256": "7735fef27ec003da9b76b871eb192bb93f91789ce8bf77dcd201374e99aaeaee",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_04_1981-2010_V.2.1.tif",
+      "bytes": 120161951,
+      "sha256": "1c37d41abba4d8ce8e8a3b63529f6b4c557d2fdc71b0c66f9fb98a805d11499f",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_05_1981-2010_V.2.1.tif",
+      "bytes": 122182400,
+      "sha256": "7a25f0bc8ad545aa85b2e254a93cd35e7d9145021b9f8dd4a882638ceb7d60f6",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_06_1981-2010_V.2.1.tif",
+      "bytes": 124085518,
+      "sha256": "b0f0326d77ad7a3fb54f73927491bc4ac086735ea2b6da50c3265de064892f76",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_07_1981-2010_V.2.1.tif",
+      "bytes": 124972661,
+      "sha256": "4dab34ec1c378de11ac6daf8f2356c9230fb2e6efbf44710be0c1c357b2e2883",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_08_1981-2010_V.2.1.tif",
+      "bytes": 124242086,
+      "sha256": "c032756bf27259117b1dc1684b033b435522bc28a434670c87056ddd39dd2bd5",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_09_1981-2010_V.2.1.tif",
+      "bytes": 122509573,
+      "sha256": "2d2d027516f269b1658d0c9ff793b257e624b6e415f8057a6ceaf4215c384a33",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_10_1981-2010_V.2.1.tif",
+      "bytes": 118309773,
+      "sha256": "5139e45bfbf2577e827ada3ceeff77b1a9d316bb0b3c0109d7008ecf398b6489",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_11_1981-2010_V.2.1.tif",
+      "bytes": 113515984,
+      "sha256": "1d260ba2bddb8c9c2506edde865aa2d714ce965bd469ac4d35063a100c070e3e",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_tas_12_1981-2010_V.2.1.tif",
+      "bytes": 112129381,
+      "sha256": "808c8ca9ad161bc206b0e4ec425ccb8b3e1161b1d0d5e52e5edd4813257977a9",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/tas",
+      "captured_at": "2026-12-28"
     }
   ]
 }

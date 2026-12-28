@@ -1,5 +1,5 @@
 {
- "version": "2026-12-28.1",
+ "version": "2026-12-28.2",
  "status": "provisional literature screening, not reviewed by an agronomist",
  "classes": [
   [
@@ -28,16 +28,21 @@
   ]
  ],
  "fit_threshold": 60,
- "rule": "Each factor scores 0 at the published limit, 100 across the main range and in proportion between them. The lowest factor sets the score. A coldest month below the frost limit, or a dry season longer than the longest one published, scores 0.",
+ "rule": "Each factor scores 0 at the published limit, 100 across the main range and in proportion between them. The lowest factor sets the score. A coldest month below the frost limit, or a dry season longer than the longest one published, scores 0. The soil scores the share of the land without a published obstacle for the forage.",
  "sources": {
   "t": "Tropical Forages (Cook et al.)",
-  "e": "FAO EcoCrop"
+  "e": "FAO EcoCrop",
+  "m": "field studies"
  },
  "decisions": [
   "Rainfall and pH use Tropical Forages when it gives a number, because its authors describe forage use. EcoCrop fills the gaps and supplies temperature.",
   "EcoCrop gives koronivia grass a main temperature range of 32 to 35 °C, warmer than the yearly mean of the humid tropics where Tropical Forages reports it in use. Only its outer limits, 20 and 45 °C, are applied.",
   "The frost limit adds 5 °C to the EcoCrop killing temperature and is compared with the mean minimum of the coldest month, as in the dismo implementation of EcoCrop. Seven profiles have no published number; gamba grass uses 4.4 °C from Tropical Forages.",
-  "Signal grass has no published upper rainfall limit."
+  "Signal grass has no published upper rainfall limit.",
+  "Temperature is the mean of the growing months: not dry and at least 5 °C. With fewer than three such months, the three wettest are used. EcoCrop ranges describe growth, so the yearly mean was the wrong measure.",
+  "A month is dry when its rainfall in mm is below twice its temperature in °C (Bagnouls and Gaussen, 1953).",
+  "Measured base temperatures replace the lower EcoCrop limit for seven grasses. docs/calculation_review.md lists the studies.",
+  "Poor drainage, aluminum saturation above 60%, salinity above 4 dS/m and heavy clay count as soil obstacles where Tropical Forages reports a weakness."
  ],
  "profiles": [
   {
@@ -60,12 +65,12 @@
    ],
    "ph_source": "teet",
    "temp": [
-    15,
+    11.5,
     25,
     35,
     38
    ],
-   "temp_source": "eeee",
+   "temp_source": "meee",
    "cold": null,
    "cold_source": null,
    "dry": 6,
@@ -80,6 +85,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/5895916442"
+   },
+   "soil": {
+    "poor": 0,
+    "very_poor": 0,
+    "al": "t",
+    "why": "Generally intolerant of poorly drained soils. Tolerant of high aluminum."
    }
   },
   {
@@ -102,12 +113,12 @@
    ],
    "ph_source": "teee",
    "temp": [
-    19,
+    15.4,
     25,
     35,
     38
    ],
-   "temp_source": "eeee",
+   "temp_source": "meee",
    "cold": null,
    "cold_source": null,
    "dry": 5,
@@ -122,6 +133,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/6184281916"
+   },
+   "soil": {
+    "poor": 50,
+    "very_poor": 0,
+    "al": "t",
+    "clay": 0,
+    "why": "The page says not even temporary waterlogging, but Dias-Filho and Carvalho (2000) measured moderate tolerance; heavy clays are a problem. Tolerant of high aluminum saturation."
    }
   },
   {
@@ -164,6 +182,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/1423907729"
+   },
+   "soil": {
+    "poor": 100,
+    "very_poor": 50,
+    "al": "t",
+    "clay": 100,
+    "why": "Found in seasonally swampy grassland; sands to heavy cracking clays; high aluminum saturation."
    }
   },
   {
@@ -206,6 +231,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/2270477496"
+   },
+   "soil": {
+    "poor": 0,
+    "very_poor": 0,
+    "al": "m",
+    "why": "Does not persist on poorly drained soils. Aluminum tolerance varies."
    }
   },
   {
@@ -228,12 +259,12 @@
    ],
    "ph_source": "eeee",
    "temp": [
-    6,
+    13.4,
     19,
     30,
     35
    ],
-   "temp_source": "eeee",
+   "temp_source": "meee",
    "cold": 5,
    "cold_source": "e",
    "dry": 5,
@@ -248,6 +279,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/4514254988"
+   },
+   "soil": {
+    "poor": 50,
+    "very_poor": 0,
+    "al": "m",
+    "salt": 0,
+    "why": "Some varieties tolerate poorer drainage; generally intolerant of waterlogging and salinity."
    }
   },
   {
@@ -290,6 +328,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/5003487089"
+   },
+   "soil": {
+    "poor": 0,
+    "very_poor": 0,
+    "al": "s",
+    "clay": 100,
+    "why": "Does not survive prolonged waterlogging; grows well on black cracking clay once established; very sensitive to aluminum."
    }
   },
   {
@@ -317,7 +362,7 @@
     40,
     45
    ],
-   "temp_source": "ttte",
+   "temp_source": "mtte",
    "cold": 5,
    "cold_source": "e",
    "dry": null,
@@ -332,6 +377,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/5895917408"
+   },
+   "soil": {
+    "poor": 0,
+    "very_poor": 0,
+    "al": "t",
+    "why": "Does not tolerate prolonged waterlogging. Adapted to extremely acid soils."
    }
   },
   {
@@ -354,12 +405,12 @@
    ],
    "ph_source": "teee",
    "temp": [
-    5,
+    3.8,
     16,
     26,
     31
    ],
-   "temp_source": "eeee",
+   "temp_source": "meee",
    "cold": 3,
    "cold_source": "e",
    "dry": 5,
@@ -374,6 +425,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/5872139126"
+   },
+   "soil": {
+    "poor": 50,
+    "very_poor": 0,
+    "al": "t",
+    "why": "Prefers at least moderately drained soils; tolerates some waterlogging and high aluminum."
    }
   },
   {
@@ -416,6 +473,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/4054285038"
+   },
+   "soil": {
+    "poor": 100,
+    "very_poor": 0,
+    "al": "s",
+    "clay": 0,
+    "why": "Tolerates seasonal waterlogging; not on very heavy clays; low pH only where aluminum is low; very tolerant of salt."
    }
   },
   {
@@ -458,6 +522,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/4900641614"
+   },
+   "soil": {
+    "poor": 50,
+    "very_poor": 0,
+    "al": "t",
+    "salt": 0,
+    "why": "Can tolerate some temporary waterlogging; above 80% aluminum saturation; not salinity."
    }
   },
   {
@@ -480,12 +551,12 @@
    ],
    "ph_source": "tttt",
    "temp": [
-    10,
+    12,
     18,
     24,
     35
    ],
-   "temp_source": "eeee",
+   "temp_source": "meee",
    "cold": 4,
    "cold_source": "e",
    "dry": null,
@@ -500,6 +571,13 @@
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "page": "https://www.gbif.org/occurrence/4418668334"
+   },
+   "soil": {
+    "poor": 0,
+    "very_poor": 0,
+    "al": "m",
+    "clay": 100,
+    "why": "Withstands waterlogging for 2 to 3 days; sands to heavy clays."
    }
   },
   {
@@ -522,12 +600,12 @@
    ],
    "ph_source": "tttt",
    "temp": [
-    5,
+    14.3,
     18,
     30,
     36
    ],
-   "temp_source": "eeee",
+   "temp_source": "meee",
    "cold": 4,
    "cold_source": "e",
    "dry": null,
@@ -542,6 +620,12 @@
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "page": "https://www.gbif.org/occurrence/5053381490"
+   },
+   "soil": {
+    "poor": 100,
+    "very_poor": 50,
+    "al": "m",
+    "why": "Survives over 30 days of inundation; presumably moderate tolerance of aluminum."
    }
   },
   {
@@ -584,6 +668,14 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/6943004357"
+   },
+   "soil": {
+    "poor": 50,
+    "very_poor": 0,
+    "al": "m",
+    "salt": 0,
+    "clay": 0,
+    "why": "Tolerance of waterlogging varies with ecotype; poor on heavy montmorillonitic clays; not high salinity."
    }
   },
   {
@@ -626,6 +718,12 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/5073809494"
+   },
+   "soil": {
+    "poor": 50,
+    "very_poor": 0,
+    "al": "m",
+    "why": "Some tolerance of waterlogging. Aluminum not stated."
    }
   },
   {
@@ -668,6 +766,13 @@
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "page": "https://www.gbif.org/occurrence/6883628477"
+   },
+   "soil": {
+    "poor": 100,
+    "very_poor": 0,
+    "al": "t",
+    "salt": 50,
+    "why": "Tolerant of periods of waterlogging and high aluminum; low to moderate tolerance of salinity."
    }
   },
   {
@@ -710,6 +815,13 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.gbif.org/occurrence/6392819650"
+   },
+   "soil": {
+    "poor": 0,
+    "very_poor": 0,
+    "al": "s",
+    "clay": 100,
+    "why": "Does not tolerate waterlogged soils; native on cracking clays; poor growth with high aluminum."
    }
   }
  ]
