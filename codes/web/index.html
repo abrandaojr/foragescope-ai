@@ -6,39 +6,57 @@
   <link rel="stylesheet" href="/identity.css"><link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/map.css">
   <script src="/vendor/leaflet.js" defer></script><script src="/map.js" defer></script>
 </head>
-<body>
-  <a class="skip" href="#map">Skip to map</a>
-  <header class="topbar">
-    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span>ForageScope AI</span>
-    <label class="sr-only" for="map-country">Country</label><select id="map-country" aria-label="Country"><option>Loading…</option></select>
-    <span class="year">2022</span>
-    <button id="map-download" type="button" disabled title="Download data and sources">Download</button>
-  </header>
-  <main class="map-workspace">
-    <div id="map" aria-label="Grassland and forage scenario map" tabindex="0"></div>
-    <div id="reference-map" aria-hidden="true" hidden></div>
-    <div id="compare-labels" class="compare-labels" aria-hidden="true" hidden><span>Reference</span><span>Scenario</span></div>
-    <div id="swipe-control" class="swipe-control" hidden><label class="sr-only" for="map-swipe">Reference and scenario divider</label><input id="map-swipe" type="range" min="0" max="100" value="50" aria-label="Reference and scenario divider"></div>
-    <nav class="map-toolbar" aria-label="Map tools">
-      <button id="toggle-explore" type="button" aria-expanded="true">Explore</button>
-      <button type="button" data-panel="layers" aria-expanded="false">Layers</button>
-      <button type="button" data-panel="reports" aria-expanded="false">Reports</button>
-      <button type="button" data-panel="assistant" aria-expanded="false"><span class="sprout-badge"><img class="sprout-icon" src="/sprout.png" alt=""></span>Sprout</button>
-      <button type="button" data-panel="more" aria-expanded="false">More</button>
-    </nav>
-    <div class="map-top"><div id="global-overview" class="global-overview" aria-live="polite" hidden></div>
-    <div id="change-summary" class="global-overview" aria-live="polite" hidden></div>
-    <div class="map-notices"><span id="map-status" role="status">Loading…</span><span id="map-hint" hidden>Management assumptions</span><button id="map-compare" type="button" aria-pressed="false" hidden>Compare</button><button id="map-clear-area" type="button" hidden>Clear area</button></div></div>
-    <div id="error" class="error" role="alert" hidden></div>
-    <section class="legend-panel" aria-label="Legend"><button id="toggle-legend" type="button" aria-expanded="false">Legend</button><div id="map-legend"></div><div id="map-caption">Regional screening</div></section>
-    <section class="scenario-dock" aria-label="Explore the conditions"><div class="scenario-heading"><strong>Explore the conditions</strong><span>Adjust a variable. Watch the map change.</span></div><div class="scenario-sliders">        <label for="map-rain-change">Rainfall <output id="rain-change-value">0%</output></label><input id="map-rain-change" type="range" min="-80" max="100" step="5" value="0">
-        <label for="map-ph-change">pH <output id="ph-change-value">0</output></label><input id="map-ph-change" type="range" min="-2" max="2" step="0.1" value="0">
-</div><div class="scenario-actions"><button id="map-reference" type="button" disabled>Save reference</button><button id="dock-reset" type="button">Reset</button><button type="button" data-panel="scenario" aria-expanded="false">Management</button></div></section>
+<body data-view="opening">
+  <a class="skip" href="#story">Skip to the guide</a>
+  <main>
+    <section id="story" class="story" aria-label="Guide">
+      <header class="hero">
+        <img id="hero-photo" src="/photo/brizantha" alt="">
+        <button id="home" class="brand" type="button" aria-label="ForageScope AI, back to the opening"><span class="brand-mark" aria-hidden="true"><i></i></span>ForageScope AI</button>
+        <div class="hero-text">
+          <div class="place"><span id="place-name" aria-hidden="true"></span><label class="sr-only" for="map-country">Country</label><select id="map-country"><option>Loading…</option></select></div>
+          <h1 id="headline" tabindex="-1" aria-live="polite">Which forage grass fits the rain and the soil?</h1>
+          <p id="conditions"></p>
+          <div class="opening-only opening-actions"><button id="open-example" type="button">Kenya example</button><button id="open-world" type="button">The whole world</button></div>
+        </div>
+        <p id="hero-credit" class="hero-credit"></p>
+      </header>
+      <div class="opening-only grass-strip" id="grass-strip"></div>
+      <nav class="chapters story-only" aria-label="Parts"><button type="button" data-step="2">Best match</button><button type="button" data-step="3">What if</button><button type="button" data-step="4">Why</button></nav>
+      <div class="chapter story-only">
+        <div data-for="3">
+          <div class="control-heading"><label for="map-rain-change">Rainfall</label><output id="rain-change-value">0%</output></div>
+          <div class="presets" role="group" aria-label="Rainfall change"><button type="button" data-rain="-40">−40%</button><button type="button" data-rain="-20">−20%</button><button type="button" data-rain="0">2022</button><button type="button" data-rain="20">+20%</button><button type="button" data-rain="40">+40%</button></div>
+          <input id="map-rain-change" type="range" min="-80" max="100" step="5" value="0">
+          <div class="control-heading"><label for="map-ph-change">Soil pH</label><output id="ph-change-value">0</output></div>
+          <input id="map-ph-change" type="range" min="-2" max="2" step="0.1" value="0">
+        </div>
+        <p id="lead" class="lead"></p>
+        <div data-for="3" id="change-tools" class="tools"><button id="only-changes" type="button" aria-pressed="true">Highlight the changes</button><button id="map-compare" type="button" aria-pressed="false">Before and after</button><button id="dock-reset" type="button">Reset</button></div>
+        <div id="stack" class="stack" aria-hidden="true"></div>
+        <div id="rows" class="rows"></div>
+        <div id="map-cell"></div>
+        <p id="note" class="note"></p>
+        <div id="chapter-actions" class="tools"></div>
+        <button data-for="3" type="button" class="text-button" data-panel="scenario" aria-expanded="false">Change drainage, fertility or dry season</button>
+        <button id="next" type="button" class="primary next"></button>
+      </div>
+    </section>
+    <section class="map-area" aria-label="Map">
+      <div id="map" aria-label="Grassland and forage scenario map" tabindex="0"></div>
+      <div id="reference-map" aria-hidden="true" hidden></div>
+      <div id="compare-labels" class="compare-labels" aria-hidden="true" hidden><span>Before</span><span>After</span></div>
+      <div id="swipe-control" class="swipe-control" hidden><label class="sr-only" for="map-swipe">Divider between the maps before and after the change</label><input id="map-swipe" type="range" min="0" max="100" value="50"></div>
+      <nav class="map-toolbar" aria-label="Map tools"><button type="button" data-panel="layers" aria-expanded="false">Layers</button><button type="button" data-panel="photos" aria-expanded="false">The four grasses</button><button type="button" data-panel="reports" aria-expanded="false">Reports</button><button type="button" data-panel="assistant" aria-expanded="false"><span class="sprout-badge"><img class="sprout-icon" src="/sprout.png" alt=""></span>Ask Sprout</button><button type="button" data-panel="more" aria-expanded="false">Menu</button></nav>
+      <div class="map-notices"><span id="map-status" role="status">Loading…</span><button id="map-clear-area" type="button" hidden>Clear area</button></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section class="legend-panel" aria-label="Legend"><h2 id="legend-title"></h2><div id="map-legend"></div><div id="map-caption"></div></section>
+    </section>
     <aside id="drawer" class="drawer" aria-labelledby="drawer-title" hidden>
-      <div class="drawer-heading"><h1 id="drawer-title">Layers</h1><button id="drawer-close" type="button" aria-label="Close panel">Close</button></div>
-      <section id="panel-more" class="drawer-panel" hidden><div class="more-menu"><button type="button" data-panel="scenario">Management assumptions</button><button id="map-draw" type="button" aria-pressed="false">Draw an area</button><button type="button" data-panel="photos">Forage photos</button><button type="button" data-panel="about">About and method</button><button type="button" data-panel="sources">Sources and limits</button></div><p>ForageScope AI<br/>Explore with evidence.</p></section>
+      <div class="drawer-heading"><h2 id="drawer-title">Layers</h2><button id="drawer-close" type="button" aria-label="Close panel">Close</button></div>
+      <section id="panel-more" class="drawer-panel" hidden><div class="more-menu"><button class="phone-only" type="button" data-panel="layers">Layers</button><button class="phone-only" type="button" data-panel="photos">The four grasses</button><button class="phone-only" type="button" data-panel="assistant">Ask Sprout</button><button class="phone-only" type="button" data-panel="reports" aria-expanded="false">Reports</button><button type="button" data-panel="scenario">Drainage, fertility, dry season</button><button id="map-draw" type="button" aria-pressed="false">Draw an area</button><button type="button" data-panel="about">About and method</button><button type="button" data-panel="sources">Sources and limits</button><button id="map-download" type="button" disabled>Download the map data</button></div><p>ForageScope AI<br/>Explore with evidence.</p></section>
       <section id="panel-layers" class="drawer-panel" hidden>
-        <label for="map-layer">Map</label><select id="map-layer"><option value="pasture">Grassland</option><option value="best">Forage options</option><option value="rain">Rainfall</option><option value="ph">pH</option><option value="species">Species match</option><option value="limiting">Limiting factor</option></select>
+        <label for="map-layer">Map</label><select id="map-layer"><option value="pasture">Grassland</option><option value="best">Leading forage</option><option value="rain">Rainfall</option><option value="ph">pH</option><option value="species">Fit of one species</option><option value="limiting">Limiting factor</option></select>
         <div id="species-control" hidden><label for="map-species">Species</label><select id="map-species"></select></div>
         <label for="map-pasture">Land cover</label><select id="map-pasture"><option value="cultivated">Cultivated grassland</option><option value="both">Cultivated + natural</option><option value="natural">Natural / semi-natural</option><option value="all">All land cover</option></select>
         <label for="map-resolution">Grid</label><select id="map-resolution"><option value="10">10 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="250" selected>250 km</option></select>
@@ -46,8 +64,8 @@
         <button type="button" class="apply primary">Apply</button>
       </section>
       <section id="panel-scenario" class="drawer-panel" hidden>
-        <details><summary>Management assumptions</summary><label for="map-drainage">Drainage</label><select id="map-drainage"></select><label for="map-fertility">Fertility</label><select id="map-fertility"></select><label for="map-dry">Dry season (months)</label><input id="map-dry" type="number" min="0" max="12" step="0.5" placeholder="Not assessed"></details>
-        <div class="button-pair"><button id="map-reset-scenario" type="button">Reset changes</button></div><button type="button" class="apply primary">Update map</button>
+        <p>One value applies to every cell of the map.</p><label for="map-drainage">Drainage</label><select id="map-drainage"></select><label for="map-fertility">Fertility</label><select id="map-fertility"></select><label for="map-dry">Dry season (months)</label><input id="map-dry" type="number" min="0" max="12" step="0.5" placeholder="Not assessed">
+        <button type="button" class="apply primary">Update map</button><details><summary>Starting point</summary><p>Changes are counted from 2022 rainfall and mapped soil pH, with good drainage and medium fertility. You can count them from the current map instead.</p><button id="map-reference" type="button" disabled>Start from the current map</button></details>
       </section>
       <section id="panel-photos" class="drawer-panel" hidden><div id="photo-gallery"></div></section>
       <section id="panel-sources" class="drawer-panel" hidden>
@@ -73,10 +91,9 @@
         <button id="report-download" type="button" class="primary">Generate PDF</button><p id="report-status" role="status"></p>
       </section>
       <section id="panel-assistant" class="drawer-panel" hidden>
-        <img class="assistant-mascot" src="/sprout.png" alt="Sprout, a 3D tuft of forage grass"><p id="assistant-mode">Local rules guide. Optional local AI is not configured.</p><p>Try “reduce rainfall by 20%” or “increase pH by 0.5.” Sprout can change the map settings and request a report.</p>
+        <img class="assistant-mascot" src="/sprout.png" alt="Sprout, a 3D tuft of forage grass"><p id="assistant-mode">Local rules guide. Optional local AI is not configured.</p><div id="assistant-examples" class="scenario-actions"><button type="button">Reduce rainfall by 20%</button><button type="button">Increase pH by 0.5</button><button type="button">Compare maps</button></div><p>Sprout can change the map settings and request a report.</p>
         <div id="assistant-history" aria-live="polite"></div><form id="assistant-form"><label for="assistant-message">What would you like to change?</label><textarea id="assistant-message" rows="3" maxlength="2000" required></textarea><button id="assistant-send" type="submit" class="primary">Update the map</button></form>
       </section>
-      <section id="panel-cell" class="drawer-panel" hidden><div id="map-cell"></div></section>
     </aside>
   </main>
 </body></html>

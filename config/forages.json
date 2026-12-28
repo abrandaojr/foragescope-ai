@@ -1,0 +1,716 @@
+{
+ "version": "2026-12-28.1",
+ "status": "provisional literature screening, not reviewed by an agronomist",
+ "classes": [
+  [
+   80,
+   "Excellent"
+  ],
+  [
+   60,
+   "Very suitable"
+  ],
+  [
+   40,
+   "Suitable"
+  ],
+  [
+   20,
+   "Marginal"
+  ],
+  [
+   0,
+   "Very marginal"
+  ],
+  [
+   -1,
+   "Not suited"
+  ]
+ ],
+ "fit_threshold": 60,
+ "rule": "Each factor scores 0 at the published limit, 100 across the main range and in proportion between them. The lowest factor sets the score. A coldest month below the frost limit, or a dry season longer than the longest one published, scores 0.",
+ "sources": {
+  "t": "Tropical Forages (Cook et al.)",
+  "e": "FAO EcoCrop"
+ },
+ "decisions": [
+  "Rainfall and pH use Tropical Forages when it gives a number, because its authors describe forage use. EcoCrop fills the gaps and supplies temperature.",
+  "EcoCrop gives koronivia grass a main temperature range of 32 to 35 °C, warmer than the yearly mean of the humid tropics where Tropical Forages reports it in use. Only its outer limits, 20 and 45 °C, are applied.",
+  "The frost limit adds 5 °C to the EcoCrop killing temperature and is compared with the mean minimum of the coldest month, as in the dismo implementation of EcoCrop. Seven profiles have no published number; gamba grass uses 4.4 °C from Tropical Forages.",
+  "Signal grass has no published upper rainfall limit."
+ ],
+ "profiles": [
+  {
+   "id": "brizantha",
+   "name": "Urochloa brizantha",
+   "common": "Palisade grass",
+   "kind": "grass",
+   "rain": [
+    500,
+    1500,
+    3500,
+    4000
+   ],
+   "rain_source": "ette",
+   "ph": [
+    4,
+    5,
+    6,
+    8
+   ],
+   "ph_source": "teet",
+   "temp": [
+    15,
+    25,
+    35,
+    38
+   ],
+   "temp_source": "eeee",
+   "cold": null,
+   "cold_source": null,
+   "dry": 6,
+   "note": "Leaves can stay green through dry seasons of 3 to 6 months. Tolerance of flooding differs among cultivars.",
+   "factsheet": "https://tropicalforages.info/text/entities/urochloa_brizantha.htm",
+   "ecocrop_name": "Brachiaria brizantha",
+   "specimen": {
+    "herbarium": "Moscow State University Herbarium (MW)",
+    "collector": "Fomichev C.I.",
+    "year": 2022,
+    "country": "Viet Nam",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/5895916442"
+   }
+  },
+  {
+   "id": "decumbens",
+   "name": "Urochloa decumbens",
+   "common": "Signal grass",
+   "kind": "grass",
+   "rain": [
+    700,
+    1200,
+    2500,
+    null
+   ],
+   "rain_source": "ttt-",
+   "ph": [
+    3.5,
+    5,
+    6,
+    6.5
+   ],
+   "ph_source": "teee",
+   "temp": [
+    19,
+    25,
+    35,
+    38
+   ],
+   "temp_source": "eeee",
+   "cold": null,
+   "cold_source": null,
+   "dry": 5,
+   "note": "Tolerates high aluminum. Does not tolerate waterlogging.",
+   "factsheet": "https://tropicalforages.info/text/entities/urochloa_decumbens.htm",
+   "ecocrop_name": "Brachiaria decumbens",
+   "specimen": {
+    "herbarium": "JBRJ",
+    "collector": "R.P. Viana",
+    "year": 2025,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/6184281916"
+   }
+  },
+  {
+   "id": "humidicola",
+   "name": "Urochloa humidicola",
+   "common": "Koronivia grass",
+   "kind": "grass",
+   "rain": [
+    600,
+    1000,
+    4000,
+    4000
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    4,
+    5,
+    6,
+    7.5
+   ],
+   "ph_source": "teee",
+   "temp": [
+    20,
+    20,
+    45,
+    45
+   ],
+   "temp_source": "eeee",
+   "cold": null,
+   "cold_source": null,
+   "dry": null,
+   "note": "Tolerates poor drainage and short floods. Less vigorous below 1,600 mm with more than 6 dry months.",
+   "factsheet": "https://tropicalforages.info/text/entities/urochloa_humidicola.htm",
+   "ecocrop_name": "Brachiaria humidicola",
+   "specimen": {
+    "herbarium": "JBRJ",
+    "collector": "Santos. L. A. S.",
+    "year": 2014,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/1423907729"
+   }
+  },
+  {
+   "id": "ruziziensis",
+   "name": "Urochloa ruziziensis",
+   "common": "Ruzi grass",
+   "kind": "grass",
+   "rain": [
+    800,
+    1000,
+    2000,
+    3500
+   ],
+   "rain_source": "etet",
+   "ph": [
+    4.5,
+    5,
+    7,
+    7.5
+   ],
+   "ph_source": "ette",
+   "temp": [
+    19,
+    25,
+    33,
+    40
+   ],
+   "temp_source": "eeee",
+   "cold": 4,
+   "cold_source": "e",
+   "dry": 4,
+   "note": "Less tolerant of strongly acid soil than palisade and signal grass.",
+   "factsheet": "https://tropicalforages.info/text/entities/urochloa_ruziziensis.htm",
+   "ecocrop_name": "Brachiaria ruziziensis",
+   "specimen": {
+    "herbarium": "ASU",
+    "collector": "Medrano, J.;",
+    "year": 2007,
+    "country": "Costa Rica",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/2270477496"
+   }
+  },
+  {
+   "id": "maximus",
+   "name": "Megathyrsus maximus",
+   "common": "Guinea grass",
+   "kind": "grass",
+   "rain": [
+    900,
+    1100,
+    2500,
+    4000
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    3.5,
+    5,
+    7,
+    8.4
+   ],
+   "ph_source": "eeee",
+   "temp": [
+    6,
+    19,
+    30,
+    35
+   ],
+   "temp_source": "eeee",
+   "cold": 5,
+   "cold_source": "e",
+   "dry": 5,
+   "note": "Values are for the tall and medium types. Needs fertile, well-drained soil.",
+   "factsheet": "https://tropicalforages.info/text/entities/megathyrsus_maximus.htm",
+   "ecocrop_name": "Panicum maximum",
+   "specimen": {
+    "herbarium": "Moscow State University Herbarium (MW)",
+    "collector": "C.I. Fomichev",
+    "year": 2023,
+    "country": "Viet Nam",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/4514254988"
+   }
+  },
+  {
+   "id": "ciliaris",
+   "name": "Cenchrus ciliaris",
+   "common": "Buffel grass",
+   "kind": "grass",
+   "rain": [
+    100,
+    300,
+    750,
+    1000
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    5.5,
+    7,
+    8,
+    8.5
+   ],
+   "ph_source": "ttte",
+   "temp": [
+    5,
+    22,
+    37,
+    42
+   ],
+   "temp_source": "eeee",
+   "cold": null,
+   "cold_source": null,
+   "dry": null,
+   "note": "Sensitive to soil aluminum and to prolonged waterlogging. Can become invasive.",
+   "factsheet": "https://tropicalforages.info/text/entities/cenchrus_ciliaris.htm",
+   "ecocrop_name": "Cenchrus ciliaris",
+   "specimen": {
+    "herbarium": "HACAM",
+    "collector": "Rocha, B.F.; Santos, D.S.; Oliveira, F.B.S.; Luz, G.A.; Queiroz, M.J.",
+    "year": 2023,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/5003487089"
+   }
+  },
+  {
+   "id": "purpureus",
+   "name": "Cenchrus purpureus",
+   "common": "Napier grass",
+   "kind": "grass",
+   "rain": [
+    850,
+    1500,
+    2500,
+    4000
+   ],
+   "rain_source": "eeee",
+   "ph": [
+    4.5,
+    5,
+    6.5,
+    8.2
+   ],
+   "ph_source": "teet",
+   "temp": [
+    15,
+    25,
+    40,
+    45
+   ],
+   "temp_source": "ttte",
+   "cold": 5,
+   "cold_source": "e",
+   "dry": null,
+   "note": "Usually cut and carried to the animals. Does not tolerate prolonged flooding.",
+   "factsheet": "https://tropicalforages.info/text/entities/cenchrus_purpureus__hybrids.htm",
+   "ecocrop_name": "Pennisetum purpureum",
+   "specimen": {
+    "herbarium": "Moscow State University Herbarium (MW)",
+    "collector": "Fomichev C.I.",
+    "year": 2022,
+    "country": "Viet Nam",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/5895917408"
+   }
+  },
+  {
+   "id": "clandestinus",
+   "name": "Cenchrus clandestinus",
+   "common": "Kikuyu grass",
+   "kind": "grass",
+   "rain": [
+    800,
+    1000,
+    1600,
+    3000
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    4.5,
+    5,
+    5.5,
+    7
+   ],
+   "ph_source": "teee",
+   "temp": [
+    5,
+    16,
+    26,
+    31
+   ],
+   "temp_source": "eeee",
+   "cold": 3,
+   "cold_source": "e",
+   "dry": 5,
+   "note": "A highland grass. Growth declines at high temperatures.",
+   "factsheet": "https://tropicalforages.info/text/entities/cenchrus_clandestinus.htm",
+   "ecocrop_name": "Pennisetum clandestinum",
+   "specimen": {
+    "herbarium": "UFRRJ",
+    "collector": "L. Brasil",
+    "year": 2017,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/5872139126"
+   }
+  },
+  {
+   "id": "gayana",
+   "name": "Chloris gayana",
+   "common": "Rhodes grass",
+   "kind": "grass",
+   "rain": [
+    500,
+    700,
+    1200,
+    1800
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    4.5,
+    5.5,
+    7.5,
+    10
+   ],
+   "ph_source": "tttt",
+   "temp": [
+    5,
+    20,
+    37,
+    50
+   ],
+   "temp_source": "eeee",
+   "cold": 4,
+   "cold_source": "e",
+   "dry": 6,
+   "note": "Very tolerant of sodium in the soil.",
+   "factsheet": "https://tropicalforages.info/text/entities/chloris_gayana.htm",
+   "ecocrop_name": "Chloris gayana",
+   "specimen": {
+    "herbarium": "KAG",
+    "collector": null,
+    "year": 2020,
+    "country": "Japan",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/4054285038"
+   }
+  },
+  {
+   "id": "gayanus",
+   "name": "Andropogon gayanus",
+   "common": "Gamba grass",
+   "kind": "grass",
+   "rain": [
+    400,
+    750,
+    1400,
+    3000
+   ],
+   "rain_source": "ttet",
+   "ph": [
+    4,
+    4.5,
+    6.5,
+    7.5
+   ],
+   "ph_source": "teet",
+   "temp": [
+    16,
+    22,
+    28,
+    32
+   ],
+   "temp_source": "eeee",
+   "cold": 4.4,
+   "cold_source": "t",
+   "dry": 9,
+   "note": "Withstands the longest dry season of the set, up to 9 months. Can become invasive.",
+   "factsheet": "https://tropicalforages.info/text/entities/andropogon_gayanus.htm",
+   "ecocrop_name": "Andropogon gayanus",
+   "specimen": {
+    "herbarium": "JBRJ",
+    "collector": "M. Figueira; B. Schindler",
+    "year": 2020,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/4900641614"
+   }
+  },
+  {
+   "id": "nlemfuensis",
+   "name": "Cynodon nlemfuensis",
+   "common": "African stargrass",
+   "kind": "grass",
+   "rain": [
+    600,
+    800,
+    1200,
+    3000
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    4.5,
+    5.5,
+    7,
+    8
+   ],
+   "ph_source": "tttt",
+   "temp": [
+    10,
+    18,
+    24,
+    35
+   ],
+   "temp_source": "eeee",
+   "cold": 4,
+   "cold_source": "e",
+   "dry": null,
+   "note": "Produces little forage while water is short.",
+   "factsheet": "https://tropicalforages.info/text/entities/cynodon_spp.htm",
+   "ecocrop_name": "Cynodon nlemfuensis",
+   "specimen": {
+    "herbarium": "US",
+    "collector": "P. M. Peterson & K. Romaschenko",
+    "year": 2019,
+    "country": "Mexico",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://www.gbif.org/occurrence/4418668334"
+   }
+  },
+  {
+   "id": "notatum",
+   "name": "Paspalum notatum",
+   "common": "Bahia grass",
+   "kind": "grass",
+   "rain": [
+    700,
+    900,
+    1500,
+    2500
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    4.3,
+    5.5,
+    6.5,
+    8.4
+   ],
+   "ph_source": "tttt",
+   "temp": [
+    5,
+    18,
+    30,
+    36
+   ],
+   "temp_source": "eeee",
+   "cold": 4,
+   "cold_source": "e",
+   "dry": null,
+   "note": "Keeps dense stands on infertile, sandy soil.",
+   "factsheet": "https://tropicalforages.info/text/entities/paspalum_notatum.htm",
+   "ecocrop_name": "Paspalum notatum",
+   "specimen": {
+    "herbarium": "USCH",
+    "collector": "Nelson, John B.",
+    "year": 2024,
+    "country": "United States of America",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://www.gbif.org/occurrence/5053381490"
+   }
+  },
+  {
+   "id": "guianensis",
+   "name": "Stylosanthes guianensis",
+   "common": "Stylo",
+   "kind": "legume",
+   "rain": [
+    700,
+    1000,
+    2500,
+    5000
+   ],
+   "rain_source": "tttt",
+   "ph": [
+    4,
+    4.5,
+    6,
+    8.3
+   ],
+   "ph_source": "teet",
+   "temp": [
+    15,
+    18,
+    28,
+    34
+   ],
+   "temp_source": "eeee",
+   "cold": 4,
+   "cold_source": "e",
+   "dry": null,
+   "note": "A legume for acid soils with little phosphorus.",
+   "factsheet": "https://tropicalforages.info/text/entities/stylosanthes_guianensis_var._guianensis.htm",
+   "ecocrop_name": "Stylosanthes guianensis var. guianensis",
+   "specimen": {
+    "herbarium": "Moscow State University Herbarium (MW)",
+    "collector": "A. Seregin",
+    "year": 2025,
+    "country": "China",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/6943004357"
+   }
+  },
+  {
+   "id": "pubescens",
+   "name": "Centrosema molle",
+   "common": "Centro",
+   "kind": "legume",
+   "rain": [
+    750,
+    1500,
+    2500,
+    4100
+   ],
+   "rain_source": "etee",
+   "ph": [
+    4,
+    4.9,
+    5.5,
+    7
+   ],
+   "ph_source": "eeee",
+   "temp": [
+    13,
+    20,
+    30,
+    35
+   ],
+   "temp_source": "eeee",
+   "cold": null,
+   "cold_source": null,
+   "dry": 5,
+   "note": "A climbing legume that persists in shade.",
+   "factsheet": "https://tropicalforages.info/text/entities/centrosema_molle.htm",
+   "ecocrop_name": "Centrosema pubescens",
+   "specimen": {
+    "herbarium": "HACAM",
+    "collector": "Rocha, B.F.; Monteiro, F.K.S.; Luz, G.A.; Queiroz, M.J.; Rodrigues, M.M.",
+    "year": 2023,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/5073809494"
+   }
+  },
+  {
+   "id": "pintoi",
+   "name": "Arachis pintoi",
+   "common": "Pinto peanut",
+   "kind": "legume",
+   "rain": [
+    900,
+    1500,
+    2000,
+    3000
+   ],
+   "rain_source": "ette",
+   "ph": [
+    4.5,
+    5.4,
+    7.2,
+    7.5
+   ],
+   "ph_source": "ttte",
+   "temp": [
+    12,
+    22,
+    28,
+    30
+   ],
+   "temp_source": "eeee",
+   "cold": null,
+   "cold_source": null,
+   "dry": 4,
+   "note": "A creeping legume that tolerates shade and grazing.",
+   "factsheet": "https://tropicalforages.info/text/entities/arachis_pintoi.htm",
+   "ecocrop_name": "Arachis pintoi",
+   "specimen": {
+    "herbarium": "US",
+    "collector": "K. Faccenda",
+    "year": 2022,
+    "country": "United States of America",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://www.gbif.org/occurrence/6883628477"
+   }
+  },
+  {
+   "id": "leucocephala",
+   "name": "Leucaena leucocephala",
+   "common": "Leucaena",
+   "kind": "legume",
+   "rain": [
+    250,
+    650,
+    1500,
+    3000
+   ],
+   "rain_source": "ettt",
+   "ph": [
+    5,
+    5.5,
+    8.5,
+    8.5
+   ],
+   "ph_source": "ttte",
+   "temp": [
+    15,
+    25,
+    30,
+    42
+   ],
+   "temp_source": "ttte",
+   "cold": null,
+   "cold_source": null,
+   "dry": 7,
+   "note": "A shrub legume browsed by cattle. Grows poorly in acid soil with aluminum.",
+   "factsheet": "https://tropicalforages.info/text/entities/leucaena_leucocephala.htm",
+   "ecocrop_name": "Leucaena leucocephala",
+   "specimen": {
+    "herbarium": "UNILA",
+    "collector": "ROCHA, R.D.; OLAJO, S.F.I.; SEGARTO, K.I.M.",
+    "year": 2025,
+    "country": "Brazil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.gbif.org/occurrence/6392819650"
+   }
+  }
+ ]
+}

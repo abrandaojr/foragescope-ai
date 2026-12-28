@@ -1,24 +1,18 @@
 # ForageScope AI
 
-ForageScope AI is a local web map that compares rainfall and soil pH with the published growing ranges of four tropical forage grasses. Users change rainfall, pH, drainage, fertility or dry-season length and see which species still fits, cell by cell, and which factor rules the others out.
+ForageScope AI compares the rainfall, temperature, dry season, frost and soil pH of the world's grasslands with the published growing ranges of 16 tropical forages.
 
-**[Open the online map](https://abrandaojr.github.io/foragescope-ai/)**
+**[Open the online atlas](https://abrandaojr.github.io/foragescope-ai/)** or go straight to a country, such as [Kenya](https://abrandaojr.github.io/foragescope-ai/#KEN).
 
-With 20% less rainfall, the leading species or tie changes in 29 of the 71 cultivated-grassland cells in the 250 km world view. In Kenya, at 10 km, it changes in 22 of 197. Every changed cell crosses a published rainfall limit, 1,000 mm for Koronivia grass or 1,500 mm for palisade grass.
+Buffel grass fits 73% of the 26 million hectares of grassland mapped in Kenya in 2024. With 30% less rain the share rises to 84%.
 
-![World view with 250 km cells: 1,403 complete, 71 selected as cultivated grassland, 766 with missing inputs](docs/images/world_250km.png)
+> **Prototype.** No agronomist has reviewed the ranges and no field trial has tested the results. Compared with 16,426 places where GBIF records the forages, a place with a record outscores random grassland of the same country 59 times in 100, and 8 of the 16 forages do not clearly beat chance. Do not use the output as planting advice.
 
-*World view, 250 km cells. Yellow marks cultivated grassland, tan marks natural grassland and dashed cells lack an input layer.*
+The method is in [docs/methodology.md](docs/methodology.md) and the comparison with earlier tools in [docs/related_projects.md](docs/related_projects.md). The atlas code is in `codes/atlas` and its data steps in `codes/build_atlas_data.py`. Large source files are not in the repository; the scripts and `vendor/shared/forage_environment/sources.json` give their addresses.
 
-![Kenya with 10 km cells, reference on the left and 20% less rainfall on the right](docs/images/kenya_10km_compare.png)
+# Local application
 
-*Kenya, 10 km cells. Reference on the left, 20% less rainfall on the right. Orange marks buffel grass, blue marks Koronivia grass and purple marks a tie.*
-
-> **Prototype.** No agronomist has reviewed the profiles and no field trial has tested the results. Do not use the output as planting advice.
-
-## Use it online
-
-The [online map](https://abrandaojr.github.io/foragescope-ai/) runs entirely in the browser. It covers the world at 250 km and each country at its finest grid, with the same rules as the Python version. PDF reports, drawn areas, states and provinces, and other grid sizes need the local version below.
+The rest of this page describes the earlier application in Python. It uses four forages, 2022 rainfall and cells of 10 to 250 km, and adds PDF reports.
 
 ## Run it locally
 
@@ -42,7 +36,7 @@ PDF reports need the Arial font, which this repository cannot redistribute. Plac
 |---|---|
 | Grids | The world opens at 250 km. Zooming into a country loads 10 km cells, or 25 to 50 km in the largest countries |
 | Areas | Country, state or province, drawn rectangle or single cell |
-| Scenarios | Rainfall, pH, drainage, fertility and dry-season length, compared with a saved reference |
+| Scenarios | Rainfall, pH, drainage, fertility and dry-season length, compared with 2022 conditions or a saved starting point |
 | Evidence | Each cell lists the four species, the limiting factor and the source |
 | Reports | PDF for a country, an administrative unit or a cell |
 | Sprout, the map guide | Turns a typed request into map actions with fixed rules. No language model is connected |
@@ -68,7 +62,7 @@ The most restrictive factor sets the class, so a favorable factor cannot offset 
 
 The 48 tests cover the rules, the grids, the reports, the map guide and the HTTP server. Report tests need Arial.
 
-`codes/build_pages.py` builds the online map in `work/pages`. `tests/browser_pages.py` then compares it with the Python engine in 11 scenarios and 72,150 cells. That check also needs Playwright and Chromium.
+`tests/test_atlas_rules.py` compares the scores of the atlas with an independent Python version and needs Node.js. `tests/browser_atlas.py` checks the atlas in Chromium with Playwright.
 
 ## Repository layout
 

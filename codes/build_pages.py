@@ -1,15 +1,18 @@
 """Build the serverless edition for GitHub Pages in work/pages.
 
 Python writes the source values of every cell once. codes/web/demo.js applies
-the rules in the browser, so rainfall and pH stay adjustable without a server.
+the rules in the browser, so rainfall and pH stay adjustable without a server. Pass
+`interface` to rebuild the page and keep the exported cells.
 """
 import base64
 from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 import shutil
+import sys
 
 import numpy as np
+from PIL import Image, ImageOps
 
 import server
 import spatial
@@ -68,40 +71,44 @@ def replace(text,pairs):
 
 
 def build():
-    keep=SITE/'.git';SITE.mkdir(parents=True,exist_ok=True)
+    interface='interface' in sys.argv;keep=[SITE/'.git']+[SITE/'data']*interface;SITE.mkdir(parents=True,exist_ok=True)
     for old in SITE.iterdir():
-        if old!=keep:shutil.rmtree(old) if old.is_dir() else old.unlink()
+        if old not in keep:shutil.rmtree(old) if old.is_dir() else old.unlink()
     html=replace((server.WEB/'index.html').read_text(),[
         ('href="/identity.css"','href="identity.css"'),('href="/vendor/','href="vendor/'),('src="/vendor/','src="vendor/'),('href="/map.css"','href="map.css"'),
         ('<script src="/map.js" defer>','<script src="demo.js" defer></script><script src="map.js" defer>'),
         ('src="/sprout.png"','src="sprout.png"'),('"/method.png"','"method.png"'),
-        ('<button type="button" data-panel="reports" aria-expanded="false">Reports</button>',''),
+        ('<button type="button" data-panel="reports" aria-expanded="false">Reports</button>',''),('<button class="phone-only" type="button" data-panel="reports" aria-expanded="false">Reports</button>',''),('src="/photo/brizantha"','src="photo/brizantha.jpg"'),
         ('<button id="map-draw" type="button" aria-pressed="false">','<button id="map-draw" type="button" aria-pressed="false" hidden>'),
         ('<select id="map-resolution">','<select id="map-resolution" disabled>'),
         ('<label for="map-resolution">Grid</label>','<label for="map-resolution">Grid, set by the area</label>'),
         ('<div class="map-notices">',f'<div class="map-notices"><a id="demo-note" href="{REPOSITORY}">Online demo · not planting advice</a>'),
         ('Local rules guide. Optional local AI is not configured.','Sprout follows fixed rules. No language model is connected.'),
-        ('Sprout can change the map settings and request a report.','Sprout can change rainfall and pH, save a reference and compare maps.'),
+        ('Sprout can change the map settings and request a report.','Sprout can change rainfall and pH, save a starting point and compare maps.'),
         ('<p>ForageScope AI<br/>Explore with evidence.</p>',f'<p>ForageScope AI<br/>Explore with evidence.</p><p>PDF reports, drawn areas, states and provinces, and other grid sizes are in the <a href="{REPOSITORY}">downloadable version</a>.</p>'),
         ('<meta name="author"','<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; object-src \'none\'; base-uri \'none\'"><meta name="description" content="Map that compares rainfall and soil pH with published ranges of four tropical forage grasses."><link rel="icon" href="symbol.png"><meta name="author"')])
     (SITE/'index.html').write_text(html)
-    script=replace((server.WEB/'map.js').read_text(),[("'/photo/'+profile.id","'photo/'+profile.id+'.jpg'"),("'/photo/'+p.id","'photo/'+p.id+'.jpg'"),("'/method-panel/'","'method-panel/'")])
+    script=replace((server.WEB/'map.js').read_text(),[("'/photo/'+id;","'photo/'+id+'.jpg';"),("'/photo/'+profile.id","'photo/'+profile.id+'.jpg'"),("'/photo/'+p.id","'photo/'+p.id+'.jpg'"),("'/method-panel/'","'method-panel/'")])
     (SITE/'map.js').write_text(script)
     shutil.copyfile(server.WEB/'demo.js',SITE/'demo.js')
-    (SITE/'map.css').write_text((server.WEB/'map.css').read_text()+'\n#demo-note{background:var(--white);border:1px solid var(--light);color:var(--forest);padding:12px 10px;min-height:44px;line-height:1.3}\n@media(max-width:720px){.map-toolbar{grid-template-columns:repeat(4,minmax(0,1fr))}}\n')
+    (SITE/'map.css').write_text((server.WEB/'map.css').read_text())
     # Arial comes from the visitor's computer; the font files cannot be redistributed.
     (SITE/'identity.css').write_text(replace(server.identity_css().decode(),[(",url('/font-regular.ttf')",''),(",url('/font-semibold.ttf')",'')]))
     for source,target in [(server.LEAFLET/'leaflet.js','vendor/leaflet.js'),(server.LEAFLET/'leaflet.css','vendor/leaflet.css'),(server.LEAFLET/'LICENSE','vendor/LICENSE'),
         (ROOT/'outputs/foragescope_method.png','method.png'),(ROOT/'outputs/foragescope_sprout.png','sprout.png'),(ROOT/'outputs/foragescope_symbol.png','symbol.png'),
-        *[(server.PHOTOS/p['file'],f"photo/{p['id']}.jpg") for p in server.photo_catalog()],*[(p,'method-panel/'+p.name) for p in (ROOT/'outputs/method_panels').glob('*.png')]]:
+        *[(p,'method-panel/'+p.name) for p in (ROOT/'outputs/method_panels').glob('*.png')]]:
         (SITE/target).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,SITE/target)
+    (SITE/'photo').mkdir()
+    for p in server.photo_catalog():
+        photo=ImageOps.exif_transpose(Image.open(server.PHOTOS/p['file'])).convert('RGB');photo.thumbnail((1500,1500));photo.save(SITE/f"photo/{p['id']}.jpg",quality=82,progressive=True)
     (SITE/'.nojekyll').touch()
-    write(SITE/'data/catalog.json',{**server.CATALOG,'drainage_options':DRAINAGE,'fertility_options':FERTILITY,'photos':server.photo_catalog(),'colors':server.TOKENS['figure']['categorical'],'map_colors':server.TOKENS['color'],'pasture_colors':server.pasture_colors(),'evidence':server.EVIDENCE,'profile_colors':server.DESIGN['profile_colors']})
+    write(SITE/'data/catalog.json',{**server.CATALOG,'drainage_options':DRAINAGE,'fertility_options':FERTILITY,'photos':[{**p,'note':p['note']+' Resized for this page.'} for p in server.photo_catalog()],'colors':server.TOKENS['figure']['categorical'],'map_colors':server.TOKENS['color'],'pasture_colors':server.pasture_colors(),'evidence':server.EVIDENCE,'profile_colors':server.DESIGN['profile_colors']})
     meta=spatial.metadata();write(SITE/'data/init.json',meta)
     write(SITE/'data/method.json',json.loads((ROOT/'config/method.json').read_text()))
+    if interface:return
     jobs=[('WORLD',250)]+sorted(((c['code'],c['finest_km']) for c in meta['countries']),key=lambda j:j[1])
     with ProcessPoolExecutor(6) as pool:done=dict(pool.map(export,jobs))
-    size=[p.stat().st_size for p in SITE.rglob('*') if p.is_file() and keep not in p.parents]
+    size=[p.stat().st_size for p in SITE.rglob('*') if p.is_file() and keep[0] not in p.parents]
     biggest=max((SITE/'data/areas').glob('*.json'),key=lambda p:p.stat().st_size)
     print(len(done),'areas;',sum(done.values()),'cells;',round(sum(size)/1e6,1),'MB; largest',biggest.name,round(biggest.stat().st_size/1e6,1),'MB; without complete cells:',[c for c,n in done.items() if not n])
 

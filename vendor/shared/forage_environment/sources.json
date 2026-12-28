@@ -20,6 +20,146 @@
       "path": "outputs/gpw_2022_overview_0016deg.tif",
       "bytes": 4598611,
       "sha256": "40e884bb5c0d7b8e4472126a82e928b8b1a0075eb32d57823a6315dc40d1eb74"
+    },
+    {
+      "path": "inputs/gpw_grassland_c_30m_2024_v2.tif",
+      "bytes": 16334099777,
+      "sha256": "332beff6a7a587c405436ea607c2b7599ed61dd4230653db489cfa460eaef083",
+      "source": "https://s3.opengeohub.org/gpw/arco/gpw_grassland_rf.med.filt.bthr_c_30m_20240101_20241231_go_epsg.4326_v2.tif",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/gpw_cattle_density_1km_2022_v1.tif",
+      "bytes": 158298358,
+      "sha256": "8b90477f93c71b4cff15da088eb4f13591df22b5c174e0ea5103ecd4637d37e0",
+      "source": "https://doi.org/10.5281/zenodo.17486471",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/openlandmap_soildb_ph_h2o_0_30cm_overview_960m.tif",
+      "bytes": 65566416,
+      "sha256": "f86aa3e3360cb601f2c9bda7d6f973f70cd815d707ff4d703b5c518fef059849",
+      "source": "https://s3.opengeohub.org/global-soil/global_soil_props_v20250204_mosaics/ph.h2o_iso.10390.2021.index_m_30m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204.tif, 960 m overview",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/gbif_forage_occurrences.csv",
+      "bytes": 4909789,
+      "sha256": "c2f8ea72ef31a54edd6d672f9a551e7ce2188d076c45da99cdbec65b52075752",
+      "source": "https://api.gbif.org/v1/occurrence/search",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/griis_country_compendium_v1_0.csv",
+      "bytes": 23964428,
+      "sha256": "eb64e37cc08b27696fc4a2e9691958af8cef14ef361b91eb97b790dae2cd218b",
+      "source": "https://doi.org/10.5281/zenodo.6348164",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "outputs/gpw_2024_pixels_per_cell_0008deg.tif",
+      "bytes": 299706589,
+      "sha256": "a30576b38fb8d2e0030fd6bb3a038bf69a36718a25b02da15f94e853290bb52f",
+      "source": "codes/build_atlas_data.py pasture",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_bio1_1981-2010_V.2.1.tif",
+      "bytes": 115490323,
+      "sha256": "f584314e12be7cd63d0e2292f4655173030e3e547ce36a2a97ecbdabc4f87a53",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_bio6_1981-2010_V.2.1.tif",
+      "bytes": 117685874,
+      "sha256": "fffa9e9948933a0e9b5fd4fb3e299e310e7e52e56785c7c493e1a543b44acfc1",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_01_1981-2010_V.2.1.tif",
+      "bytes": 229542124,
+      "sha256": "57dc8a98ab8f52c5800eab5d22c09b5523130e13c1d0990f52c79477a8fcfc0f",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_02_1981-2010_V.2.1.tif",
+      "bytes": 224895015,
+      "sha256": "38a9b48de3375e332977da36a65d53b20387d5690ca13b2ba6552e00cbfbf69e",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_03_1981-2010_V.2.1.tif",
+      "bytes": 234280039,
+      "sha256": "41c05106f7186b791feef3f972342294aecb51672e5deb8fd9086b5dd716cab7",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_04_1981-2010_V.2.1.tif",
+      "bytes": 235132463,
+      "sha256": "aa7c18500e832eff5b11797ba71bf83f372758cc5767cfbc6e64aa5bd87df868",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_05_1981-2010_V.2.1.tif",
+      "bytes": 241241410,
+      "sha256": "3882f82ec34a204f62e1bdffc23f40e092f876b94deabe68b50353f2a0f73d6e",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_06_1981-2010_V.2.1.tif",
+      "bytes": 246124078,
+      "sha256": "318e03ddb547a9f623f1b872cb38386099d283e8e8316a39644a0494056c7e7a",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_07_1981-2010_V.2.1.tif",
+      "bytes": 254066086,
+      "sha256": "4afdd9646779ff4d2376a7b6f48a2d4296977e1e1d371366825fd518d9ad13cb",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_08_1981-2010_V.2.1.tif",
+      "bytes": 253789043,
+      "sha256": "eefede06f391eb4560a2a4c84653ea9b0e51dc639f610b5b6b03732591c4417f",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_09_1981-2010_V.2.1.tif",
+      "bytes": 248000949,
+      "sha256": "431f683e7e1c49fc487617acf95ab0102e3a72a54edcd6c636a29460bd0804f7",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_10_1981-2010_V.2.1.tif",
+      "bytes": 245078695,
+      "sha256": "1f5c6e6db83646bee1a2137d610f8cec0898bd48d426d58cd829cd35bf33c29c",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_11_1981-2010_V.2.1.tif",
+      "bytes": 234444654,
+      "sha256": "84c79f0fcc3f6329a086f322be8e065756eaec32e6923d881dea7d1225d68b57",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
+    },
+    {
+      "path": "inputs/chelsa_v21_1981_2010/CHELSA_pr_12_1981-2010_V.2.1.tif",
+      "bytes": 230925850,
+      "sha256": "5f9a0d3bd447beffab0f6e929e7cba2eab7cf26476f16688bdf80c472edd0c17",
+      "source": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010",
+      "captured_at": "2026-12-28"
     }
   ]
 }

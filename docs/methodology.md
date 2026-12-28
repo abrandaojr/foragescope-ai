@@ -73,6 +73,38 @@ Natural Earth 5.1.1 first-order units provide global administrative context; cur
 
 National territory is the union of a country's administrative units, because the 1:110m outline removed 127 units, including Zanzibar and most small islands. Country, unit and cell views share these boundaries. The world view keeps the 1:110m outline. Units without a name are excluded and repeated names carry their type or identifier.
 
-Grid sizes are 10, 25, 50, 100 and 250 km. The world opens at 250 km. Selecting a country, or zooming into it, loads the finest grid that keeps the map near 15,000 cells: 10 km for most countries, 25 or 50 km for the largest. A saved reference, a drawn area or an explicit country choice is never replaced by zooming. Rainfall and pH sources have cells of about 5 km, so 10 km is the finest grid offered. Cells between the same rule limits share one engine result; a test compares this with a cell-by-cell evaluation. When two or more factors share the worst class, the limiting-factor map shows 'Several factors'.
+Grid sizes are 10, 25, 50, 100 and 250 km. The world opens at 250 km. Selecting a country, or zooming into it, loads the finest grid that keeps the map near 15,000 cells: 10 km for most countries, 25 or 50 km for the largest. A saved starting point, a drawn area or an explicit country choice is never replaced by zooming. Unless the user saves a starting point, changes are counted from 2022 rainfall, mapped pH, good drainage, medium fertility and no dry-season value. Rainfall and pH sources have cells of about 5 km, so 10 km is the finest grid offered. Cells between the same rule limits share one engine result; a test compares this with a cell-by-cell evaluation. When two or more factors share the worst class, the limiting-factor map shows 'Several factors'.
 
 ForageScope AI follows a documented-evidence policy. Each profile retains the literature link and applicability limits. The assistant only applies allowlisted map actions. Optional model output is parsed for intent; its free-form prose is not shown as scientific advice. Scientific interpretations are rendered from the same rule engine and cite its profiles. No local model is installed or configured in this release, so the active guide is explicitly deterministic. No external AI request or model inference was used in testing.
+
+## Online atlas of 16 forages, 28 December 2026
+
+The online map no longer uses the four profiles, the 2022 rainfall or the grids described above. Those still describe the Python application and the PDF documents.
+
+### Inputs
+
+| Variable | Source | Resolution and period |
+|---|---|---|
+| Grassland class | Global Pasture Watch, Parente et al. (2024), version 2 | 30 m, yearly from 2000 to 2024 |
+| Rainfall, mean temperature, coldest month, dry months | CHELSA 2.1, Karger et al. (2017) | 1 km, mean of 1981 to 2010 |
+| Soil pH in water, 0 to 30 cm | OpenLandMap soil database | 30 m on the map, 960 m overview in the area tables, 2020 to 2022 |
+| Growing ranges | Tropical Forages (Cook et al.) and FAO EcoCrop | 16 forages, `config/forages.json` |
+| Context layers | GPW cattle density, vegetation height and plant growth, GLC_FCS30D, HYDE 3.2 | 30 m to 10 km |
+
+### Score
+
+Each forage has an outer lower limit, a main range and an outer upper limit for rainfall, mean temperature and pH. The factor scores 0 at and beyond the outer limits, 100 in the main range and in proportion between them. The coldest month must reach the published killing temperature plus 5 °C, and the number of months under 60 mm must not exceed the longest dry season published. Those two factors score 0 or 100. The lowest factor sets the score. A score of 60 or more counts as a fit.
+
+Rainfall and pH come from Tropical Forages when it gives a number, because its authors describe forage use. EcoCrop fills the gaps and supplies temperature. `config/forages.json` stores the source of every limit.
+
+### Areas
+
+`build_atlas_data.py pasture` counts all 30 m pixels of cultivated and natural or semi-natural grassland in cells of 0.008 degree (32 by 32 pixels). `countries` multiplies the counts by the pixel area on the sphere and adds them in classes of rainfall (4% wide), temperature (0.5 °C), coldest month (1 °C), dry months and pH (0.1). Large countries and the world use classes twice as wide for rainfall, temperature and pH. Open shrubland is excluded. Areas are pixel counts and are not adjusted for map error.
+
+### Test against field records
+
+`fetch_occurrences.py` downloads GBIF records, up to 300 for each of the 20 countries with most records of a forage. `validate_forages.py` drops records with a stated uncertainty above 5 km or whole-degree coordinates and keeps one record for each 0.1 degree cell. It reports the share of record cells that reach each threshold, and the chance that a record cell scores higher than a random grassland cell of the same country. The interval resamples countries. The ranges were set before the test and were not adjusted to it.
+
+### Map
+
+Below the zoom at which 30 m detail is visible, the map paints tiles stored with the page, 1 km for climate and 2 km for grassland and pH, with color strength following the share of grassland. Closer in, the browser reads the 30 m archives of OpenGeoHub directly. The background is OpenStreetMap.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://s3.opengeohub.org https://s3.eu-central-1.wasabisys.com https://s3.openlandmap.org; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Amintas Brandão Jr."><meta name="description" content="Rainfall, temperature and soil pH of the world's grasslands compared with the published ranges of 16 tropical forages.">
+  <title>ForageScope AI | Forages and the world's grasslands</title>
+  <link rel="icon" href="symbol.png"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="atlas.css">
+  <script src="vendor/leaflet.js" defer></script><script src="rules.js" defer></script><script src="atlas.js" defer></script>
+</head>
+<body data-view="opening">
+  <a class="skip" href="#story">Skip to the results</a>
+  <header class="bar">
+    <a class="brand" href="#"><img src="symbol.png" alt="">ForageScope AI</a>
+    <button type="button" id="open-sources">Sources and method</button>
+  </header>
+
+  <section class="opening" id="opening">
+    <div class="opening-text">
+      <h1>Which forages fit the world’s grasslands?</h1>
+      <p>Sixteen tropical forages, 30 m grassland and soil maps and 1 km climate. Choose a country, then change the rain, the heat or the soil.</p>
+      <div class="opening-actions"><label class="sr-only" for="opening-country">Choose a country</label><select id="opening-country"></select><a class="button" href="#KEN">Start with Kenya</a><a class="quiet" href="#WORLD">See the whole world</a></div>
+    </div>
+    <div class="frieze" id="frieze"></div>
+  </section>
+
+  <main class="atlas" id="atlas">
+    <section class="story" id="story" aria-label="Results" tabindex="-1">
+      <div class="lead">
+        <div class="lead-text">
+          <label class="sr-only" for="country">Country</label><select id="country" class="country"></select>
+          <h1 id="headline" aria-live="polite"></h1>
+          <p id="summary"></p>
+        </div>
+        <figure class="plate"><img id="plate" alt=""><figcaption id="plate-credit"></figcaption></figure>
+      </div>
+
+      <section class="block" aria-labelledby="t-if">
+        <h2 id="t-if">Change the conditions</h2>
+        <div class="slider"><label for="s-rain">Rainfall</label><output id="o-rain"></output><input id="s-rain" type="range" min="-50" max="50" step="5" value="0"></div>
+        <div class="slider"><label for="s-temp">Temperature</label><output id="o-temp"></output><input id="s-temp" type="range" min="-2" max="5" step="0.5" value="0"></div>
+        <div class="slider"><label for="s-ph">Soil pH</label><output id="o-ph"></output><input id="s-ph" type="range" min="-1.5" max="1.5" step="0.1" value="0"></div>
+        <div class="row-tools"><button type="button" id="reset" disabled>Back to the mapped climate</button></div>
+      </section>
+
+      <section class="block" aria-labelledby="t-list">
+        <div class="block-head"><h2 id="t-list">Share of the grassland that fits each forage</h2>
+          <div class="segments" role="group" aria-label="Type of grassland"><button type="button" data-cover="both" aria-pressed="true">All</button><button type="button" data-cover="cultivated" aria-pressed="false">Cultivated</button><button type="button" data-cover="natural" aria-pressed="false">Natural</button></div></div>
+        <p class="hint" id="list-hint"></p>
+        <ol id="forages" class="forages"></ol>
+        <p class="note" id="none-note"></p>
+        <div class="row-tools"><button type="button" id="download">Download these results</button></div>
+      </section>
+
+      <section class="block detail" id="detail" aria-live="polite" hidden></section>
+    </section>
+
+    <section class="map-side" aria-label="Map">
+      <div id="map" tabindex="0" aria-label="Grassland map"></div>
+      <div class="map-top"><label class="sr-only" for="layer">Map layer</label><select id="layer"></select>
+        <div class="year" id="year-box" hidden><label for="year">Year</label><input id="year" type="range" min="2000" max="2024" value="2024"><output id="year-value">2024</output></div></div>
+      <p class="status" id="status" role="status"></p>
+      <div class="legend" id="legend"></div>
+    </section>
+  </main>
+
+  <dialog id="sources" aria-labelledby="t-sources">
+    <div class="dialog-head"><h2 id="t-sources">Sources and method</h2><button type="button" id="close-sources">Close</button></div>
+    <div class="columns">
+      <div><h3>How a forage is scored</h3>
+        <p>Rainfall, mean temperature and soil pH score 100 inside the main published range, 0 at its outer limits and in proportion between them. The lowest score is the result, so a good value never hides a bad one. A score of 60 or more counts as a fit.</p>
+        <p>The coldest month must stay above the published frost limit plus 5 °C, and the dry season must not exceed the longest one published. Months with less than 60 mm count as dry.</p>
+        <p>Ranges come from <a href="https://tropicalforages.info/">Tropical Forages</a> (Cook et al.), written by forage agronomists. <a href="https://gaez.fao.org/pages/ecocrop">FAO EcoCrop</a> fills the gaps and supplies temperature. No agronomist has reviewed this selection yet.</p>
+        <h3>Test against field records</h3><p id="check-text"></p><p id="check-date"></p>
+        <h3>What earlier tools taught</h3>
+        <p>The first Tropical Forages tool depended on Java, and CIAT’s Targeting Tools toolbox needs ArcGIS. This map needs only a browser. EcoCrop gave a score of zero to more than half of the ryegrass trial seasons in <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6033868/">a 2018 test</a>, so this page shows its own test. Of 178 pasture plants developed by seed companies, 141 are listed as weeds, according to <a href="https://doi.org/10.1073/pnas.1409347111">Driscoll et al. (2014)</a>, so each forage shows whether it is invasive in the country.</p>
+        <h3>What the map cannot tell</h3>
+        <p>Drainage, soil fertility, texture, pests, cultivar and management are not assessed. Changed rainfall keeps the number of dry months at its 1981 to 2010 value. A fit does not predict yield, and natural grassland is not land available for planting.</p>
+        <p>Areas add up mapped 30 m pixels and carry the errors of the map. Grassland without soil data is left out of the shares. Large countries use classes twice as wide, for speed.</p></div>
+      <div><h3>Maps</h3><ul id="source-list" class="source-list"></ul></div>
+      <div><h3>Pressed plants</h3><p>Photographs of herbarium specimens published through GBIF. The paper sheets, labels and mounting straps were removed.</p><ul id="specimen-list" class="source-list"></ul>
+        <p>Code and data are on <a href="https://github.com/abrandaojr/foragescope-ai">GitHub</a>. Corrections are welcome in its <a href="https://github.com/abrandaojr/foragescope-ai/issues">issues page</a>. Codex and Claude assisted with code and drafting.</p></div>
+    </div>
+  </dialog>
+</body>
+</html>

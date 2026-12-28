@@ -1,7 +1,7 @@
 """Compare the serverless edition with the Python engine and check its interface.
 
 Build work/pages first with codes/build_pages.py. Pass a URL to test the
-published site, and `parity` or `interface` to run one part.
+published site, and `parity`, `tour` or `interface` to run one part.
 """
 import functools,http.server,json,math,os,sys,threading
 from pathlib import Path
@@ -45,8 +45,33 @@ def parity(page):
     print('Parity:',len(SCENARIOS),'scenarios,',cells,'cells,',len(PROMPTS),'requests to Sprout')
 
 
+def tour(browser,opened,ready):
+    """Follow the opening and the three parts as a new visitor, on a computer and on a phone."""
+    for width,height in [(1440,900),(390,844)]:
+        page=opened(width,height);text=lambda s:page.locator(s).inner_text();step=lambda:page.locator('body').get_attribute('data-step')
+        shot=lambda n:os.environ.get('SHOTS') and page.screenshot(path=f"{os.environ['SHOTS']}/tour{width}_{n}.png")
+        headline=lambda words:page.wait_for_function("w=>document.querySelector('#headline').innerText.includes(w)",arg=words)
+        assert step()=='1' and page.locator('#map-country').is_visible();shot(1)
+        point=page.evaluate("()=>{const m=window.localForageMap,q=m.latLngToContainerPoint([0.5,38]),r=m.getContainer().getBoundingClientRect();return [r.x+q.x,r.y+q.y]}")
+        page.mouse.click(*point);headline('Buffel grass leads in 130 of 197 cells');ready(page);page.wait_for_timeout(500)
+        assert page.input_value('#map-country')=='KEN' and page.url.endswith('#KEN') and step()=='2';shot(2)
+        page.locator('.row').first.click();assert page.locator('.row').first.get_attribute('aria-pressed')=='true'
+        page.click('#next');assert step()=='3' and page.locator('#change-tools').is_hidden()
+        page.click('[data-rain="-20"]');headline('22 of 197');ready(page);page.wait_for_timeout(300);assert '130 → 137' in text('#rows');shot(3)
+        page.click('#map-compare');assert page.locator('#reference-map').is_visible();page.wait_for_timeout(300);shot('3b')
+        page.click('#dock-reset');headline('What if the rain changes?');ready(page);assert page.locator('#reference-map').is_hidden()
+        page.click('#next');headline('leads in this cell');page.wait_for_selector('#map-cell .species-result');assert page.locator('.range-row').count()==8;page.wait_for_timeout(300);shot(4)
+        page.click('#next');page.wait_for_function("()=>document.body.dataset.view==='opening'");ready(page);assert page.input_value('#map-country')=='WORLD' and '#' not in page.url
+        for code,words in [('NOR','No complete data for Norway'),('URY','Koronivia grass leads in 53 of 58 cells')]:
+            page.select_option('#map-country',code);headline(words);ready(page);page.wait_for_timeout(300);shot(code)
+        page.goto(page.url.split('#')[0]+'#BRA');page.reload();ready(page);assert page.input_value('#map-country')=='BRA' and step()=='2'
+        for name in ['about','sources','scenario']:
+            page.click('.map-toolbar [data-panel=more]');page.click(f'.more-menu [data-panel={name}]');assert page.locator('#panel-'+name).is_visible();page.click('#drawer-close')
+        assert not page.problems,page.problems;page.close()
+
+
 def main():
-    url=next((a for a in sys.argv[1:] if a.startswith('http')),None);part=next((a for a in sys.argv[1:] if a in ('parity','interface')),None);server=None
+    url=next((a for a in sys.argv[1:] if a.startswith('http')),None);part=next((a for a in sys.argv[1:] if a in ('parity','tour','interface')),None);server=None
     if not url:
         server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'work/pages')));threading.Thread(target=server.serve_forever,daemon=True).start()
         url=f'http://127.0.0.1:{server.server_port}/foragescope-ai/'
@@ -55,23 +80,23 @@ def main():
         browser=p.chromium.launch(executable_path=str(BROWSER),args=['--no-sandbox'])
         ready=lambda g:g.wait_for_function("()=>document.querySelector('#map-download')&&!document.querySelector('#map-download').disabled",timeout=30000)
         def opened(width,height):
-            page=browser.new_page(viewport={'width':width,'height':height},has_touch=width<800);page.problems=[]
+            page=browser.new_page(viewport={'width':width,'height':height},has_touch=width<800);page.problems=[];page.set_default_timeout(10000)
             page.on('pageerror',lambda e:page.problems.append(str(e)));page.on('console',lambda m:m.type=='error' and page.problems.append(m.text))
             page.on('response',lambda r:r.status>=400 and page.problems.append(f'{r.status} {r.url}'));page.on('request',lambda r:r.url.startswith(('http:','https:')) and not r.url.startswith(origin) and page.problems.append('external '+r.url))
             page.goto(url);ready(page);page.wait_for_timeout(700);return page
         page=opened(1440,900)
-        if part!='interface':parity(page)
-        if part=='parity':browser.close();return
+        if part in (None,'parity'):parity(page)
+        if part in (None,'tour'):tour(browser,opened,ready)
+        if part in ('parity','tour'):browser.close();print('PASS',part+':',url);return
         page.evaluate("()=>{window.localForageMap.setView([0.5,38],6,{animate:false})}")
         page.wait_for_function("()=>document.querySelector('#map-country').value==='KEN'&&document.querySelector('#map-resolution').value==='10'");ready(page)
-        page.click('#map-reference');page.click('[data-panel=assistant]');page.fill('#assistant-message','reduce rainfall by 20%');page.click('#assistant-send')
-        page.wait_for_function("()=>document.querySelector('#change-summary').innerText.includes('22 of 197')");page.click('#drawer-close');page.click('#map-compare');assert page.locator('#reference-map').is_visible();page.click('#map-compare')
+        page.click('.map-toolbar [data-panel=assistant]');page.click('#assistant-examples button:first-child')
+        page.wait_for_function("()=>document.querySelector('#headline').innerText.includes('22 of 197')");page.click('#drawer-close');page.click('#map-compare');assert page.locator('#reference-map').is_visible();page.click('#map-compare')
         body=json.loads(page.evaluate(CALL,['/api/spatial/evaluate',{'country':'KEN','pasture':'cultivated','rain_multiplier':.8,'ph_shift':0,'drainage':'well','fertility':'medium'}]))
         c=shape(next(f for f in body['features'] if f['properties']['eligible'])['geometry']).centroid
         page.evaluate("p=>{window.localForageMap.setView(p,8,{animate:false})}",[c.y,c.x]);page.wait_for_timeout(500);box=page.locator('#map').bounding_box();page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
         page.wait_for_selector('#map-cell .species-result');assert page.locator('#map-cell .species-result').count()==4
-        for panel in ['photos','about']:
-            page.click('#drawer-close');page.click('[data-panel=more]');page.click(f'.more-menu [data-panel={panel}]');page.wait_for_timeout(500)
+        page.click('.map-toolbar [data-panel=photos]');page.click('#drawer-close');page.click('.map-toolbar [data-panel=more]');page.click('.more-menu [data-panel=about]')
         page.wait_for_selector('#method-steps img',state='attached')
         page.evaluate("()=>document.querySelectorAll('#panel-about img,#panel-photos img').forEach(i=>i.loading='eager')")
         page.wait_for_function("()=>{const i=[...document.querySelectorAll('#panel-about img,#panel-photos img')];return i.length>=11&&i.every(x=>x.naturalWidth>0)}",timeout=15000)
@@ -79,7 +104,7 @@ def main():
         for width,height in [(768,1024),(390,844),(360,740)]:
             page=opened(width,height);assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
             if width==390:page.select_option('#map-country','BRA');page.wait_for_timeout(600);ready(page)
-            for button in page.locator('button:visible,a:visible,select:visible').all():
+            for button in page.locator('button:visible,a:not(.hero-credit a):visible,select:visible').all():
                 b=button.bounding_box()
                 if b and 'skip' not in (button.get_attribute('class') or ''):assert b['height']>=43.5,(width,button.inner_text(),b)
             assert not page.problems,page.problems

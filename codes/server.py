@@ -54,7 +54,7 @@ def identity_css():
             f"@font-face{{font-family:'{family}';src:local('Arial Bold'),url('/font-semibold.ttf');font-weight:700}}"
             f":root{{{values};--font:'{family}',sans-serif;--text-size:{size}pt;"
             f"--unit:{TOKENS['grid']['unit_px_screen']}px;--ratio:{TOKENS['grid']['golden']}}}"
-            f"html,body,body *{{font-family:'{family}',sans-serif!important;font-size:{size}pt!important}}"
+            f"html,body,body *{{font-family:'{family}',sans-serif!important}}body{{font-size:{size}pt}}"
             ).encode()
 
 
