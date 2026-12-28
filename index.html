@@ -37,7 +37,8 @@
       </div>
 
       <section class="block" aria-labelledby="t-if">
-        <h2 id="t-if">Change the conditions</h2>
+        <h2 id="t-if">What if the climate or the soil changes?</h2>
+        <div class="presets" role="group" aria-label="Ready scenarios"><button type="button" data-preset="-20,0,0">20% less rain</button><button type="button" data-preset="0,2,0">2 °C hotter</button><button type="button" data-preset="-20,2,0">Both</button></div>
         <div class="slider"><label for="s-rain">Rainfall</label><output id="o-rain"></output><input id="s-rain" type="range" min="-50" max="50" step="5" value="0"></div>
         <div class="slider"><label for="s-temp">Temperature</label><output id="o-temp"></output><input id="s-temp" type="range" min="-2" max="5" step="0.5" value="0"></div>
         <div class="slider"><label for="s-ph">Soil pH</label><output id="o-ph"></output><input id="s-ph" type="range" min="-1.5" max="1.5" step="0.1" value="0"></div>
@@ -52,8 +53,6 @@
         <p class="note" id="none-note"></p>
         <div class="row-tools"><button type="button" id="download">Download these results</button></div>
       </section>
-
-      <section class="block detail" id="detail" aria-live="polite" hidden></section>
     </section>
 
     <section class="map-side" aria-label="Map">
@@ -77,7 +76,7 @@
         <p>The first Tropical Forages tool depended on Java, and CIAT’s Targeting Tools toolbox needs ArcGIS. This map needs only a browser. EcoCrop gave a score of zero to more than half of the ryegrass trial seasons in <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6033868/">a 2018 test</a>, so this page shows its own test. Of 178 pasture plants developed by seed companies, 141 are listed as weeds, according to <a href="https://doi.org/10.1073/pnas.1409347111">Driscoll et al. (2014)</a>, so each forage shows whether it is invasive in the country.</p>
         <h3>What the map cannot tell</h3>
         <p>Drainage, soil fertility, texture, pests, cultivar and management are not assessed. Changed rainfall keeps the number of dry months at its 1981 to 2010 value. A fit does not predict yield, and natural grassland is not land available for planting.</p>
-        <p>Areas add up mapped 30 m pixels and carry the errors of the map. Grassland without soil data is left out of the shares. Large countries use classes twice as wide, for speed.</p></div>
+        <p>Areas add up mapped 30 m pixels and carry the errors of the map. Grassland without soil data is left out of the shares. The shares of the whole world use classes twice as wide as those of a country, for speed.</p></div>
       <div><h3>Maps</h3><ul id="source-list" class="source-list"></ul></div>
       <div><h3>Pressed plants</h3><p>Photographs of herbarium specimens published through GBIF. The paper sheets, labels and mounting straps were removed.</p><ul id="specimen-list" class="source-list"></ul>
         <p>Code and data are on <a href="https://github.com/abrandaojr/foragescope-ai">GitHub</a>. Corrections are welcome in its <a href="https://github.com/abrandaojr/foragescope-ai/issues">issues page</a>. Codex and Claude assisted with code and drafting.</p></div>

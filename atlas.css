@@ -64,8 +64,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .row-tools{margin-top:8px}
 .segments{display:flex}.segments button{border-radius:0;margin-left:-1px;padding:0 14px}.segments [aria-pressed=true]{background:var(--forest);color:#fff}
 .forages{list-style:none;margin-top:var(--s1)}
-.forages button{width:100%;min-height:58px;display:grid;grid-template-columns:44px minmax(130px,1fr) minmax(90px,1.2fr) 118px;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--rule);padding:4px 8px 4px 0;color:var(--ink)}
-.forages button[aria-pressed=true]{background:#e3e8df}
+.forages li>button{width:100%;min-height:58px;display:grid;grid-template-columns:44px minmax(130px,1fr) minmax(90px,1.2fr) 118px;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--rule);padding:4px 8px 4px 0;color:var(--ink)}
+.forages li>button[aria-pressed=true]{background:#e3e8df}
 .forages img{width:44px;height:50px;object-fit:contain;mix-blend-mode:multiply}
 .forages b{display:block;line-height:1.2}.forages i{font-size:var(--small);color:var(--muted);line-height:1.2;display:block}
 .forages em{display:block;font-style:normal;font-size:var(--small);color:#9b4024;line-height:1.3}
@@ -73,6 +73,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .track span{position:absolute;inset:0 auto 0 0;background:var(--forest);transition:width .25s}
 .track u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--accent)}
 .share{text-align:right;font-variant-numeric:tabular-nums}.share b{font-size:17px}.share small{font-size:var(--small);color:var(--muted);display:block;line-height:1.2}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.presets [aria-pressed=true]{background:var(--forest);color:#fff}
+.detail{background:var(--card);border-bottom:1px solid var(--rule);padding:20px 20px 24px}.finding{font-size:18px;line-height:1.3}.to-map{display:none;margin-top:12px}
 .detail p{margin-top:8px}
 .factor{margin-top:var(--s3)}.factor h3{display:flex;justify-content:space-between;gap:12px}.factor h3 span{font-weight:400;color:var(--muted);font-size:var(--small)}
 .factor svg{width:100%;height:auto;display:block;margin-top:4px;overflow:visible}
@@ -88,7 +90,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .status{position:absolute;z-index:900;right:var(--s2);bottom:32px;background:var(--forest);color:#fff;padding:6px 12px;font-size:var(--small)}
 .status:empty{display:none}.status.error{background:var(--accent)}
 .leaflet-container{font:inherit}
-.base{filter:grayscale(.85) sepia(.18) brightness(1.06) contrast(.86)}
+.base{filter:grayscale(.9) sepia(.16) contrast(.7) brightness(1.17)}
 .leaflet-grass-pane{mix-blend-mode:multiply}
 .leaflet-grass-pane canvas{image-rendering:auto}
 .leaflet-container .leaflet-control-attribution{font-size:12px;background:rgba(251,250,246,.9)}
@@ -103,15 +105,17 @@ dialog::backdrop{background:rgba(23,60,52,.6)}
 .source-list{list-style:none}.source-list li{border-top:1px solid var(--rule);padding:8px 0;font-size:var(--small)}
 
 @media(max-width:900px){
-  .bar{padding:0 var(--s2)}
+  .bar{padding:0 var(--s2);gap:8px}.brand,.bar button{white-space:nowrap}.brand{gap:6px;font-size:16px}.bar button{padding:0 10px}
   .atlas{display:block;height:auto}.story{overflow:visible;padding:var(--s2);display:contents}
   .atlas{display:flex;flex-direction:column}
   .story>*{margin-left:var(--s2);margin-right:var(--s2)}
-  .lead{order:0;margin-top:var(--s2);grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:12px;min-height:0}.plate img{height:200px}
+  .lead{order:0;margin-top:var(--s2);grid-template-columns:minmax(0,1fr) minmax(0,34%);grid-template-rows:auto auto 1fr;gap:12px;min-height:0}
+  .lead-text{display:contents}.lead .country{grid-column:1/-1}.lead h1{margin:0}.plate{grid-column:2;grid-row:2/4}.lead #summary{grid-column:1}
+  .to-map{display:inline-block}.detail{padding:16px 12px 20px}.plate img{height:200px}
   .map-side{order:1;height:64svh;margin-top:var(--s2);border:0;border-block:1px solid var(--rule)}
   .block{order:2}.block:last-child{padding-bottom:var(--s4)}
   .slider{grid-template-columns:1fr auto;gap:0 12px;padding-top:6px}.slider output{grid-column:2;grid-row:1}.slider input{grid-column:1/-1;grid-row:2}
-  .forages button{grid-template-columns:40px 1fr 104px;gap:4px 12px;padding-block:8px}.track{grid-column:2/4;grid-row:2}.forages img{grid-row:1/3;width:40px}
+  .forages li>button{grid-template-columns:40px 1fr 132px;gap:4px 12px;padding-block:8px}.track{grid-column:2/4;grid-row:2}.forages img{grid-row:1/3;width:40px}
   .columns{grid-template-columns:1fr;gap:var(--s3)}
   .legend{left:0;right:0;bottom:0;width:100%;border-width:1px 0 0;padding:10px var(--s2)}
   .leaflet-bottom.leaflet-right{bottom:auto;top:-62svh}

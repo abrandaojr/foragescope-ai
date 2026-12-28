@@ -1,7 +1,10 @@
 /* Published ranges of each forage turned into scores from 0 to 100. Used by the page and by the map worker. */
-const DRY_FIXED = 'The number of dry months stays at its 1981 to 2010 value.';
 
-function rangeScore(value, [low, from, to, high]) {
+/* Rounded, so that a value that scores exactly 60 is a fit in the map, the list and the click alike. */
+function rangeScore(value, limits) {
+  return Math.round(rawScore(value, limits) * 1e6) / 1e6;
+}
+function rawScore(value, [low, from, to, high]) {
   if (low !== null && value < low || high !== null && value > high) return 0;
   if (value < from) return low === from ? 100 : 100 * (value - low) / (from - low);
   if (value > to) return high === null || high === to ? 100 : 100 * (high - value) / (high - to);
@@ -29,10 +32,10 @@ function readTable(bytes, base, step) {
   const n = bytes.length / 13, half = step === 2 ? .5 : 0, col = i => bytes.subarray(i * n, (i + 1) * n);
   const area = bytes.slice(5 * n), [r, t, c, d, h] = [0, 1, 2, 3, 4].map(col);
   return {n, r, t, c, d, h, cultivated: new Float32Array(area.buffer, 0, n), natural: new Float32Array(area.buffer, 4 * n, n),
-    rain: i => base ** (i + half), temp: i => (i - 100 + half) / 2, cold: i => i - 8 + .5, ph: i => (i + half) / 10};
+    rain: i => 20 * base ** (i + half), temp: i => (i - 100 + half) / 2, cold: i => i - 8 + .5, ph: i => (i + half) / 10};
 }
 
-/* Hectares that reach the threshold for each forage, and the factor that sets the score where they do not. */
+/* Hectares that reach the threshold for each forage, and the hectares where each factor alone is enough to rule it out. */
 function summarize(table, profiles, change, cover, threshold) {
   const {n, r, t, c, d, h} = table, area = new Float32Array(n);
   let total = 0, none = 0;
@@ -46,7 +49,7 @@ function summarize(table, profiles, change, cover, threshold) {
     let fit = 0; const limits = [0, 0, 0, 0, 0];
     for (let i = 0; i < n; i++) {
       const s = [R[r[i]], T[t[i]], C[c[i]], D[d[i]], H[h[i]]], low = Math.min(s[0], s[1], s[2], s[3], s[4]);
-      if (low >= threshold) { fit += area[i]; any[i] = 1; } else limits[s.indexOf(low)] += area[i];
+      if (low >= threshold) { fit += area[i]; any[i] = 1; } else for (let f = 0; f < 5; f++) if (s[f] < threshold) limits[f] += area[i];
     }
     out[p.id] = {fit, limits};
   }

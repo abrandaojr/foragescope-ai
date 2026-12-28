@@ -147,7 +147,7 @@ async function paint({z, x, y, n, view, fine}) {
       ink = 60 + Math.min(195, share * .3);
     }
     const rain = pick(land, 'rain', i, j), ph = pick(soil, fine ? null : 'ph', i, j);
-    if (rain === null || rain === -999 || ph === null || ph === 255 || ph === -999) { put(k, [188, 188, 182], ink); continue; }
+    if (rain === null || rain === -999 || ph === null || ph === 255 || ph === -999) { put(k, [125, 125, 134], ink); continue; }
     const r = clampTo(rain, 3000), t = clampTo(pick(land, 'temp', i, j) + 400, 700), c = clampTo(pick(land, 'cold', i, j) + 200, 300), d = clampTo(pick(land, 'dry', i, j), 13), h = clampTo(ph, 141);
     let cls;
     if (view.kind === 'change') { const diff = total(nowTables, r, t, c, d, h) - total(before, r, t, c, d, h); cls = diff < 0 ? 0 : diff > 0 ? 2 : 1; }
