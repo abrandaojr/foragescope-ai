@@ -64,6 +64,8 @@ function compute() {
 }
 const ranking = r => [...data.forages.profiles].sort((a, b) => share(r, b.id) - share(r, a.id));
 
+/* The interval of the test against field records includes chance. */
+const weak = id => data.forages.validation?.forages[id].auc_95[0] <= .5;
 /* Listed as invasive here in the Global Register of Introduced and Invasive Species. */
 const invasive = id => data.forages.invasive[id].invasive.includes(state.country);
 
@@ -84,7 +86,7 @@ function render() {
   else if (changed()) { const same = percent(now) === percent(was); headline = `With ${changeText()}, ${inText(lead)} fits ${percent(now)} of the ${kind} of ${place()}, ${same ? 'as it does now' : `${now > was ? 'up' : 'down'} from ${percent(was)}`}`; }
   else headline = `${lead.common} fits ${percent(now)} of the ${kind} of ${place()}`;
   $('#headline').textContent = headline;
-  $('#summary').textContent = results.total ? `${hectares(results.total)} of ${kind} mapped in 2024, compared with the ${changed() ? 'changed' : '1981 to 2010'} climate and soil pH.${invasive(lead.id) ? ` ${lead.common} is listed as invasive here.` : ''}` : '';
+  $('#summary').textContent = results.total ? `${hectares(results.total)} of ${kind} mapped by Global Pasture Watch in 2024, compared with the ${changed() ? 'changed' : '1981 to 2010'} climate and soil pH.${invasive(lead.id) ? ` ${lead.common} is listed as invasive here.` : ''}${weak(lead.id) ? ` Field records do not confirm the published range of ${inText(lead)}.` : ''}` : '';
   const img = $('#plate'), src = `specimen/${lead.id}.webp`;
   if (img.getAttribute('src') !== src) { img.classList.remove('grow'); img.src = src; img.alt = `Pressed specimen of ${lead.name}`; img.onload = () => { void img.offsetWidth; img.classList.add('grow'); }; }
   $('#plate-credit').replaceChildren(el('b', {textContent: lead.common}), document.createElement('br'), el('i', {textContent: lead.name}), document.createElement('br'), `${[lead.specimen.country, lead.specimen.year].filter(Boolean).join(', ')}`);
@@ -95,39 +97,39 @@ function render() {
     const b = el('button', {type: 'button'}, el('img', {src: `specimen/${p.id}_s.webp`, alt: '', loading: 'lazy'}), el('span', {}, el('b', {textContent: p.common}), el('i', {textContent: p.name}), ...(invasive(p.id) ? [el('em', {textContent: 'Listed as invasive here'})] : [])), track, el('span', {className: 'share'}, el('b', {textContent: percent(v)}), el('small', {textContent: hectares(results.forages[p.id].fit)})));
     b.setAttribute('aria-pressed', String(state.forage === p.id)); b.dataset.forage = p.id;
     b.onclick = () => choose(state.forage === p.id ? null : p.id);
-    return el('li', {}, b);
+    return el('li', {}, b, ...(state.forage === p.id && results.total ? [detail(p)] : []));
   }));
   $('#none-note').textContent = results.total ? `${percent(results.none / results.total)} of this grassland fits none of the 16 forages.` : '';
-  detail(); controls(); legend();
+  controls(); legend();
 }
 
 const FACTOR_VIEW = {rain: ['Yearly rainfall', 0, 4000, 'mm', 'rain', 't'], temp: ['Mean temperature', -5, 45, '°C', 'temp', 't'], ph: ['Soil pH', 3, 10, '', 'ph', 't']};
 const LIMIT_NAMES = {rain: 'rainfall', temp: 'mean temperature', cold: 'cold in the coldest month', dry: 'the length of the dry season', ph: 'soil pH'};
 
 function rangeChart(p, key) {
-  const [label, min, max, unit] = FACTOR_VIEW[key], W = 560, H = 104, x = v => (Math.max(min, Math.min(max, v)) - min) / (max - min) * W, bins = new Float64Array(56), idx = {rain: 'r', temp: 't', ph: 'h'}[key];
+  const [label, min, max, unit] = FACTOR_VIEW[key], W = innerWidth < 900 ? Math.min(560, innerWidth - 56) : 540, H = 104, wide = W / 56, x = v => (Math.max(min, Math.min(max, v)) - min) / (max - min) * W, bins = new Float64Array(56), idx = {rain: 'r', temp: 't', ph: 'h'}[key];
   const move = v => key === 'rain' ? v * (1 + state.change.rain / 100) : v + state.change[key];
-  for (let i = 0; i < table.n; i++) { const a = (state.cover !== 'natural' ? table.cultivated[i] : 0) + (state.cover !== 'cultivated' ? table.natural[i] : 0); bins[Math.min(55, Math.floor(x(move(table[key](table[idx][i]))) / 10))] += a; }
+  for (let i = 0; i < table.n; i++) { const a = (state.cover !== 'natural' ? table.cultivated[i] : 0) + (state.cover !== 'cultivated' ? table.natural[i] : 0); bins[Math.min(55, Math.floor(x(move(table[key](table[idx][i]))) / wide))] += a; }
   // Rainfall classes widen with rainfall, so neighbors are averaged to avoid false gaps.
   const smooth = [...bins].map((_, i) => ((bins[i - 1] ?? bins[i]) + 2 * bins[i] + (bins[i + 1] ?? bins[i])) / 4), top = Math.max(...smooth) || 1;
-  const curve = smooth.map((v, i) => `L${i * 10 + 5},${58 - 52 * v / top}`).join('');
+  const curve = smooth.map((v, i) => `L${(i + .5) * wide},${58 - 52 * v / top}`).join('');
   const [low, from, to, high] = p[key], end = high ?? max, text = (v, y, s, bold) => `<text x="${Math.min(W - 2, Math.max(2, x(v)))}" y="${y}" text-anchor="${x(v) < 24 ? 'start' : x(v) > W - 24 ? 'end' : 'middle'}" font-size="13" fill="#252a2d" ${bold ? 'font-weight="700"' : ''}>${s}</text>`;
   const marks = []; let last = -99;
   for (const [v, b] of [[low, 0], [from, 1], [to, 1], [high, 0]]) if (v !== null && x(v) - last > 32) { marks.push(text(v, 96, number(v, 1), b)); last = x(v); }
   const source = {t: 'Tropical Forages', e: 'EcoCrop'}, used = [...new Set([...p[key + '_source']].filter(c => source[c]).map(c => source[c]))].join(' and ');
   const box = el('div', {className: 'factor'}, el('h3', {}, label + (unit ? `, ${unit}` : ''), el('span', {textContent: used})));
-  box.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}. Main range ${from} to ${to}, outer limits ${low} to ${high ?? 'not published'} ${unit}."><path d="M5,58${curve}L555,58Z" fill="#c9cdbd"/><rect x="${x(low)}" y="62" width="${x(end) - x(low)}" height="14" fill="#a9c97c"/><rect x="${x(from)}" y="62" width="${Math.max(2, x(to) - x(from))}" height="14" fill="#1f5a3e"/>${marks.join('')}</svg>`);
+  box.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}. Main range ${from} to ${to}, outer limits ${low} to ${high ?? 'not published'} ${unit}."><path d="M${wide / 2},58${curve}L${W - wide / 2},58Z" fill="#c9cdbd"/><rect x="${x(low)}" y="62" width="${x(end) - x(low)}" height="14" fill="#a9c97c"/><rect x="${x(from)}" y="62" width="${Math.max(2, x(to) - x(from))}" height="14" fill="#1f5a3e"/>${marks.join('')}</svg>`);
   return box;
 }
 
-function detail() {
-  const box = $('#detail'), p = state.forage && profile(state.forage);
-  box.hidden = !p || !results.total; if (box.hidden) return;
+function detail(p) {
+  const box = el('section', {className: 'detail', id: 'detail'});
   const r = results.forages[p.id], out = results.total - r.fit, keys = Object.keys(LIMIT_NAMES), worst = r.limits.indexOf(Math.max(...r.limits));
-  const title = el('h2', {textContent: out < results.total * .005 ? `${p.common} meets every published range` : `${LIMIT_NAMES[keys[worst]].replace(/^./, c => c.toUpperCase())} limits ${inText(p)} the most`});
-  const text = out < results.total * .005 ? '' : `It sets the lowest score on ${percent(r.limits[worst] / results.total)} of the grassland. ` ;
+  const full = out < results.total * .005, title = el('h3', {className: 'finding', textContent: full ? `${p.common} meets every published range` : `${LIMIT_NAMES[keys[worst]].replace(/^./, c => c.toUpperCase())} limits ${inText(p)} the most`});
+  const text = full ? '' : `It is enough to rule the forage out on ${percent(r.limits[worst] / results.total)} of the grassland. `;
   const extra = [p.cold === null ? 'No frost limit is published.' : `The coldest month must stay above ${number(p.cold, 1)} °C at night.`, p.dry === null ? 'No longest dry season is published.' : `The longest dry season published is ${p.dry} months.`].join(' ');
-  box.replaceChildren(title, el('p', {textContent: text + p.note}), el('p', {className: 'hint', textContent: `Grey shape, where the grassland of ${place()} lies. Dark green bar, main published range. Light green bar, outer limits.`}), ...['rain', 'temp', 'ph'].map(k => rangeChart(p, k)), el('p', {textContent: extra}), risk(p), evidence(p), el('p', {}, el('a', {href: p.factsheet, target: '_blank', rel: 'noopener', textContent: `${p.common} in Tropical Forages`})));
+  box.append(title, el('button', {type: 'button', className: 'to-map', textContent: 'See it on the map', onclick: () => $('.map-side').scrollIntoView({behavior: 'smooth'})}), el('p', {textContent: text + p.note}), el('p', {className: 'hint', textContent: `Grey shape, where the grassland of ${place()} lies. Dark green bar, main published range. Light green bar, outer limits.`}), ...['rain', 'temp', 'ph'].map(k => rangeChart(p, k)), el('p', {textContent: extra}), risk(p), evidence(p), el('p', {}, el('a', {href: p.factsheet, target: '_blank', rel: 'noopener', textContent: `${p.common} in Tropical Forages`})));
+  return box;
 }
 
 function risk(p) {
@@ -149,6 +151,7 @@ function controls() {
   $('#o-rain').textContent = rain ? `${signed(rain)}%` : 'As mapped'; $('#o-temp').textContent = temp ? `${signed(temp, 1)} °C` : 'As mapped'; $('#o-ph').textContent = ph ? signed(ph, 1) : 'As mapped';
   $('#s-rain').value = rain; $('#s-temp').value = temp; $('#s-ph').value = ph; $('#reset').disabled = !changed();
   $$('[data-cover]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cover === state.cover)));
+  $$('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === [rain, temp, ph].join(','))));
   $('#layer').value = state.layer; $('#layer [value=change]').disabled = !changed(); $('#year-box').hidden = !LAYERS[state.layer].year; $('#year-value').textContent = state.year;
 }
 
@@ -156,7 +159,7 @@ function legend() {
   const l = LAYERS[state.layer], p = state.forage && profile(state.forage); let {title, keys, colors} = l, foot = '';
   if (state.layer === 'fit' && p) { title = `Score of ${inText(p)}, 0 to 100`; keys = ['0', '1 to 39', '40 to 59', '60 to 79, fits', '80 or more, fits']; }
   if (state.layer === 'change') { if (p) { title = `Where ${inText(p)} gains or loses`; keys = ['No longer fits', 'Same', 'Now fits']; } }
-  if (!l.source) foot = 'Colored where the 2024 map shows grassland, stronger where there is more. Zoom in for 30 m. Grey has no soil data.';
+  if (!l.source) { keys = [...keys, 'No soil data']; colors = [...colors, '#7d7d86']; foot = 'Only grassland is colored, stronger where there is more of it. Zoom in for 30 m.'; }
   else if (l.cite) foot = l.cite.name;
   if (l.year) title += `, ${state.year}`;
   $('#legend').replaceChildren(el('b', {textContent: title}), el('div', {className: 'keys'}, ...keys.map((k, i) => el('span', {}, el('i', {style: `background:${colors[i]}`}), k))), ...(foot ? [el('p', {textContent: foot})] : []));
@@ -229,7 +232,12 @@ async function inspect(at) {
 }
 
 /* Actions */
-function choose(id) { state.forage = id; if (LAYERS[state.layer].source) state.layer = 'fit'; render(); grass.repaint(); }
+function choose(id) {
+  const keep = document.activeElement?.dataset?.forage;
+  state.forage = id; if (LAYERS[state.layer].source) state.layer = 'fit'; render(); grass.repaint();
+  // The list was drawn again, so focus returns to the same row.
+  if (keep) $(`[data-forage=${keep}]`)?.focus({preventScroll: true});
+}
 let timer;
 function setChange(key, v) { state.change[key] = v; if (!changed() && state.layer === 'change') state.layer = 'fit'; render(); clearTimeout(timer); if (!LAYERS[state.layer].source) timer = setTimeout(() => grass.repaint(), 120); }
 
@@ -266,6 +274,7 @@ async function start() {
   await ask({type: 'start', profiles: forages.profiles, threshold: forages.fit_threshold});
   $('#country').onchange = $('#opening-country').onchange = e => { if (e.target.value) location.hash = e.target.value; };
   $('#s-rain').oninput = e => setChange('rain', +e.target.value); $('#s-temp').oninput = e => setChange('temp', +e.target.value); $('#s-ph').oninput = e => setChange('ph', +e.target.value);
+  $$('[data-preset]').forEach(b => b.onclick = () => { const [rain, temp, ph] = b.dataset.preset.split(',').map(Number); state.change = {rain, temp, ph}; setChange('rain', rain); });
   $('#reset').onclick = () => { state.change = {rain: 0, temp: 0, ph: 0}; setChange('rain', 0); };
   $$('[data-cover]').forEach(b => b.onclick = () => { state.cover = b.dataset.cover; render(); grass.repaint(); });
   $('#layer').onchange = e => { state.layer = e.target.value; controls(); legend(); grass.repaint(); };

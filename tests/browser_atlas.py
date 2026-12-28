@@ -33,7 +33,7 @@ def run(browser, url, width, height, touch):
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     page.click("a[href='#KEN'].button"); page.wait_for_selector("body[data-ready=KEN]"); settled(page); shot("kenya")
     if touch and SHOTS: page.screenshot(path=f"{SHOTS}/{width}_kenya_full.png", full_page=True)
-    assert "Kenya" in text("#headline") and painted(page) > 5000 and page.locator(".forages button").count() == 16
+    assert "Kenya" in text("#headline") and painted(page) > 5000 and page.locator(".forages li>button").count() == 16
     before = text("#headline")
     page.evaluate("()=>{const s=document.querySelector('#s-rain');s.value=-30;s.dispatchEvent(new Event('input'))}"); settled(page)
     assert "30% less rain" in text("#headline") and text("#headline") != before
@@ -41,6 +41,7 @@ def run(browser, url, width, height, touch):
     page.click("#reset"); page.locator("[data-forage=ciliaris]").click(); settled(page)
     assert "uffel grass" in text("#headline") and page.locator(".factor svg").count() == 3; shot("buffel")
     page.locator("#detail").scroll_into_view_if_needed(); page.wait_for_timeout(300); shot("detail")
+    assert page.evaluate("()=>Math.min(...[...document.querySelectorAll('.factor svg')].map(s=>13*s.getBoundingClientRect().width/s.viewBox.baseVal.width))") >= 12
     page.select_option("#layer", "fit"); page.evaluate("map.setView([0.52,35.27],13,{animate:false})"); page.wait_for_timeout(300); settled(page); shot("field")
     page.locator("#map").scroll_into_view_if_needed(); box = page.locator("#map").bounding_box(); page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     page.wait_for_selector(".leaflet-popup dl", timeout=30000); assert re.search(r"Rainfall\s+[\d,]+ mm", text(".leaflet-popup")); shot("popup")

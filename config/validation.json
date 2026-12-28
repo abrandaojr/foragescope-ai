@@ -4,7 +4,7 @@
  "records": 45803,
  "cells": 16426,
  "thinning_degrees": 0.1,
- "mean_reach_60": 0.478,
+ "mean_reach_60": 0.482,
  "mean_auc": 0.585,
  "forages": {
   "brizantha": {
@@ -12,21 +12,21 @@
    "countries": 20,
    "reach": {
     "1": 0.844,
-    "40": 0.664,
+    "40": 0.668,
     "60": 0.46,
-    "80": 0.246
+    "80": 0.248
    },
    "auc": 0.578,
    "auc_95": [
     0.512,
-    0.658
+    0.657
    ],
-   "limits_below_60": {
-    "rain": 154,
-    "temp": 250,
+   "factors_below_60": {
+    "rain": 315,
+    "temp": 365,
     "cold": 0,
-    "dry": 112,
-    "ph": 12
+    "dry": 134,
+    "ph": 73
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -62,7 +62,7 @@
    "reach": {
     "1": 0.708,
     "40": 0.5,
-    "60": 0.334,
+    "60": 0.347,
     "80": 0.248
    },
    "auc": 0.482,
@@ -70,12 +70,12 @@
     0.384,
     0.635
    ],
-   "limits_below_60": {
-    "rain": 27,
-    "temp": 232,
+   "factors_below_60": {
+    "rain": 60,
+    "temp": 260,
     "cold": 0,
-    "dry": 35,
-    "ph": 23
+    "dry": 59,
+    "ph": 57
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -110,21 +110,21 @@
    "countries": 19,
    "reach": {
     "1": 0.715,
-    "40": 0.656,
+    "40": 0.66,
     "60": 0.61,
-    "80": 0.532
+    "80": 0.537
    },
    "auc": 0.589,
    "auc_95": [
     0.492,
     0.69
    ],
-   "limits_below_60": {
-    "rain": 82,
-    "temp": 68,
+   "factors_below_60": {
+    "rain": 99,
+    "temp": 69,
     "cold": 0,
     "dry": 0,
-    "ph": 14
+    "ph": 65
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -168,11 +168,11 @@
     0.462,
     0.611
    ],
-   "limits_below_60": {
-    "rain": 28,
-    "temp": 27,
+   "factors_below_60": {
+    "rain": 35,
+    "temp": 41,
     "cold": 0,
-    "dry": 19,
+    "dry": 29,
     "ph": 1
    },
    "record_quantiles_5_50_95": {
@@ -217,12 +217,12 @@
     0.492,
     0.607
    ],
-   "limits_below_60": {
-    "rain": 641,
-    "temp": 2,
-    "cold": 5,
-    "dry": 268,
-    "ph": 14
+   "factors_below_60": {
+    "rain": 716,
+    "temp": 6,
+    "cold": 47,
+    "dry": 717,
+    "ph": 84
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -257,21 +257,21 @@
    "countries": 20,
    "reach": {
     "1": 0.885,
-    "40": 0.747,
+    "40": 0.769,
     "60": 0.678,
     "80": 0.428
    },
    "auc": 0.658,
    "auc_95": [
-    0.557,
+    0.556,
     0.754
    ],
-   "limits_below_60": {
-    "rain": 359,
-    "temp": 3,
+   "factors_below_60": {
+    "rain": 425,
+    "temp": 14,
     "cold": 0,
     "dry": 0,
-    "ph": 166
+    "ph": 302
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -307,7 +307,7 @@
    "reach": {
     "1": 0.838,
     "40": 0.604,
-    "60": 0.421,
+    "60": 0.423,
     "80": 0.234
    },
    "auc": 0.562,
@@ -315,12 +315,12 @@
     0.427,
     0.696
    ],
-   "limits_below_60": {
-    "rain": 509,
-    "temp": 270,
-    "cold": 5,
+   "factors_below_60": {
+    "rain": 556,
+    "temp": 436,
+    "cold": 29,
     "dry": 0,
-    "ph": 17
+    "ph": 39
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -355,8 +355,8 @@
    "countries": 19,
    "reach": {
     "1": 0.357,
-    "40": 0.272,
-    "60": 0.21,
+    "40": 0.287,
+    "60": 0.211,
     "80": 0.097
    },
    "auc": 0.592,
@@ -364,12 +364,12 @@
     0.504,
     0.683
    ],
-   "limits_below_60": {
-    "rain": 587,
-    "temp": 17,
-    "cold": 55,
-    "dry": 76,
-    "ph": 102
+   "factors_below_60": {
+    "rain": 639,
+    "temp": 94,
+    "cold": 81,
+    "dry": 566,
+    "ph": 657
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -406,19 +406,19 @@
     "1": 0.425,
     "40": 0.394,
     "60": 0.36,
-    "80": 0.272
+    "80": 0.273
    },
    "auc": 0.61,
    "auc_95": [
     0.522,
     0.704
    ],
-   "limits_below_60": {
-    "rain": 315,
-    "temp": 2,
-    "cold": 71,
-    "dry": 318,
-    "ph": 3
+   "factors_below_60": {
+    "rain": 466,
+    "temp": 21,
+    "cold": 84,
+    "dry": 467,
+    "ph": 10
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -454,20 +454,20 @@
    "reach": {
     "1": 0.87,
     "40": 0.797,
-    "60": 0.718,
-    "80": 0.56
+    "60": 0.732,
+    "80": 0.585
    },
    "auc": 0.578,
    "auc_95": [
     0.508,
     0.64
    ],
-   "limits_below_60": {
-    "rain": 354,
-    "temp": 36,
+   "factors_below_60": {
+    "rain": 365,
+    "temp": 106,
     "cold": 0,
-    "dry": 1,
-    "ph": 34
+    "dry": 135,
+    "ph": 36
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -503,20 +503,20 @@
    "reach": {
     "1": 0.831,
     "40": 0.711,
-    "60": 0.568,
-    "80": 0.346
+    "60": 0.58,
+    "80": 0.368
    },
    "auc": 0.672,
    "auc_95": [
     0.585,
     0.743
    ],
-   "limits_below_60": {
-    "rain": 156,
-    "temp": 5,
-    "cold": 3,
+   "factors_below_60": {
+    "rain": 157,
+    "temp": 8,
+    "cold": 4,
     "dry": 0,
-    "ph": 17
+    "ph": 28
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -560,12 +560,12 @@
     0.552,
     0.737
    ],
-   "limits_below_60": {
-    "rain": 405,
-    "temp": 2,
-    "cold": 196,
+   "factors_below_60": {
+    "rain": 438,
+    "temp": 10,
+    "cold": 228,
     "dry": 0,
-    "ph": 48
+    "ph": 113
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -600,7 +600,7 @@
    "countries": 20,
    "reach": {
     "1": 0.944,
-    "40": 0.877,
+    "40": 0.879,
     "60": 0.828,
     "80": 0.72
    },
@@ -609,12 +609,12 @@
     0.496,
     0.721
    ],
-   "limits_below_60": {
-    "rain": 137,
-    "temp": 39,
-    "cold": 0,
+   "factors_below_60": {
+    "rain": 142,
+    "temp": 51,
+    "cold": 10,
     "dry": 0,
-    "ph": 6
+    "ph": 22
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -649,8 +649,8 @@
    "countries": 19,
    "reach": {
     "1": 0.7,
-    "40": 0.57,
-    "60": 0.444,
+    "40": 0.59,
+    "60": 0.446,
     "80": 0.259
    },
    "auc": 0.528,
@@ -658,12 +658,12 @@
     0.411,
     0.629
    ],
-   "limits_below_60": {
-    "rain": 98,
+   "factors_below_60": {
+    "rain": 170,
     "temp": 7,
     "cold": 0,
-    "dry": 156,
-    "ph": 97
+    "dry": 158,
+    "ph": 199
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -704,15 +704,15 @@
    },
    "auc": 0.5,
    "auc_95": [
-    0.435,
+    0.434,
     0.596
    ],
-   "limits_below_60": {
-    "rain": 349,
-    "temp": 12,
+   "factors_below_60": {
+    "rain": 412,
+    "temp": 36,
     "cold": 0,
-    "dry": 148,
-    "ph": 9
+    "dry": 166,
+    "ph": 20
    },
    "record_quantiles_5_50_95": {
     "rain": [
@@ -748,7 +748,7 @@
    "reach": {
     "1": 0.78,
     "40": 0.652,
-    "60": 0.46,
+    "60": 0.465,
     "80": 0.319
    },
    "auc": 0.68,
@@ -756,12 +756,12 @@
     0.602,
     0.765
    ],
-   "limits_below_60": {
-    "rain": 304,
-    "temp": 322,
+   "factors_below_60": {
+    "rain": 431,
+    "temp": 492,
     "cold": 0,
-    "dry": 250,
-    "ph": 45
+    "dry": 267,
+    "ph": 56
    },
    "record_quantiles_5_50_95": {
     "rain": [

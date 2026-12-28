@@ -289,8 +289,8 @@ def places():
     print("places", len(rows), len(towns), (SITE / "borders.json").stat().st_size // 1000, "kB")
 
 
-# Class widths of the country tables. Rainfall classes are 4 percent wide.
-RAIN = 1.04
+# Rainfall classes of the country tables start at 20 mm and are 2.5 percent wide, so 255 classes reach 12,000 mm.
+RAIN = 1.0254
 
 
 def countries():
@@ -322,7 +322,7 @@ def countries():
         at = np.clip(((NORTH - lat) / STEP).astype(int), 0, ROWS - 1), x[c]
         nation = code[row + r, c].astype("int64")
         cells += np.bincount(nation, minlength=len(cells))
-        rain = np.round(np.log(np.maximum(grid["rain"][at] * 5., 20)) / np.log(RAIN)).astype("int64")
+        rain = np.round(np.log(np.clip(grid["rain"][at] * 5., 20, 12000) / 20) / np.log(RAIN)).astype("int64")
         temp = np.round(grid["temp"][at] * .4).astype("int64") + 100
         cold = np.clip(np.floor(grid["cold"][at] * .5), -8, 14).astype("int64") + 8
         key = ((((nation * 256 + rain) * 256 + temp) * 32 + cold) * 16 + grid["dry"][at]) * 256 + soil[row + r, c]
@@ -340,7 +340,7 @@ def countries():
         rain, temp, cold, dry, soil_ph = (f[known] for f in fields)
         joined = ((((rain // q * q) * 256 + temp // q * q) * 32 + cold) * 16 + dry) * 256 + soil_ph // q * q
         unique, a, b = add(joined, cultivated[known], natural[known])
-        keep = a + b >= (a + b).sum() * 1e-7
+        keep = a + b >= (a + b).sum() * 1e-8
         unique, a, b = unique[keep], a[keep], b[keep]
         ints = np.stack([unique >> 25, unique >> 17 & 255, unique >> 12 & 31, unique >> 8 & 15, unique & 255]).astype("uint8")
         packed = zlib.compressobj(9, zlib.DEFLATED, 31)
@@ -351,7 +351,7 @@ def countries():
         return len(data)
     for i, name in enumerate(frame.adm0_a3):
         if cells[i + 1]:
-            size += table(name, nation == i + 1, cells[i + 1] > 400000)
+            size += table(name, nation == i + 1, False)
     size += table("WORLD", nation > 0, True)
     (SITE / "countries.json").write_text(json.dumps({"rain_base": RAIN, "totals": totals}, separators=(",", ":")))
     print("countries", len(totals), size // 1000, "kB; WORLD", totals["WORLD"], "KEN", totals.get("KEN"), "BRA", totals.get("BRA"), "outside any country (ha)", round(float((cultivated + natural)[nation == 0].sum())))

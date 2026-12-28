@@ -28,7 +28,8 @@ def range_score(v, limits):
     if high is not None and high > last:
         out = np.where(v > last, 100 * (high - v) / (high - last), out)
     bad = (v < low if low is not None else False) | (v > high if high is not None else False)
-    return np.where(bad, 0, out)
+    # A value that scores exactly 60 must not become 59.999 by rounding of the computer.
+    return np.round(np.where(bad, 0, out), 6)
 
 
 def scores(p, e):
@@ -95,10 +96,9 @@ def main():
         parts = np.array(parts)
         draws = rng.integers(0, len(parts), (2000, len(parts)))
         boot = (parts[draws, 0] * parts[draws, 1]).sum(1) / parts[draws, 1].sum(1)
-        miss = low < 60
         result[p["id"]] = {"cells": len(mine), "countries": int(mine.country.nunique()), "reach": {str(k): round(float((low >= k).mean()), 3) for k in (1, 40, 60, 80)},
                            "auc": round(float(np.average(parts[:, 0], weights=parts[:, 1])), 3), "auc_95": [round(float(v), 3) for v in np.percentile(boot, [2.5, 97.5])],
-                           "limits_below_60": {f: int(n) for f, n in zip(FACTORS, np.bincount(s[:, miss].argmin(0), minlength=5))},
+                           "factors_below_60": {f: int(n) for f, n in zip(FACTORS, (s < 60).sum(1))},
                            "record_quantiles_5_50_95": {f: [round(float(v), 1) for v in np.percentile(mine[f], [5, 50, 95])] for f in FACTORS}}
         print(p["id"], {k: v for k, v in result[p["id"]].items() if k != "record_quantiles_5_50_95"}, flush=True)
     meta = json.loads((RAW / "gbif_forage_occurrences.json").read_text())

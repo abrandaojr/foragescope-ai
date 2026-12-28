@@ -41,6 +41,10 @@ class Rules(unittest.TestCase):
         env = dict(rain=875, temp=25, cold=15, dry=8, ph=7.5)
         self.assertAlmostEqual(node(f"console.log(scoreOf({json.dumps(buffel)},{json.dumps(env)}))"), 50)
 
+    def test_exact_threshold_is_a_fit(self):
+        gamba = next(p for p in PROFILES if p["id"] == "gayanus")  # pH falls from 100 at 6.5 to 0 at 7.5, so 6.9 scores 60
+        self.assertEqual(node(f"console.log(rangeScore(69/10,{json.dumps(gamba['ph'])}))"), 60)
+
     def test_ranges_are_ordered(self):
         for p in PROFILES:
             for key in ("rain", "temp", "ph"):
@@ -48,10 +52,10 @@ class Rules(unittest.TestCase):
                 self.assertEqual(known, sorted(known), (p["id"], key))
 
     def test_table_sums(self):
-        code = """const n=2,b=new Uint8Array(26);b.set([169,60,150,150,20,20,4,4,72,72]);new Float32Array(b.buffer.slice(0,0));
-        const f=new Float32Array([100,40,10,0]);b.set(new Uint8Array(f.buffer),10);const t=readTable(b,1.04,1),p=%s;
+        code = """const n=2,b=new Uint8Array(26);b.set([145,2,150,150,20,20,4,4,72,72]);new Float32Array(b.buffer.slice(0,0));
+        const f=new Float32Array([100,40,10,0]);b.set(new Uint8Array(f.buffer),10);const t=readTable(b,1.0254,1),p=%s;
         const r=summarize(t,[p],{rain:0,temp:0,ph:0},'both',60);console.log(JSON.stringify([r.total,r.forages.ciliaris.fit,r.none,r.forages.ciliaris.limits[0]]))""" % json.dumps(next(p for p in PROFILES if p["id"] == "ciliaris"))
-        # Rainfall classes 169 and 60 are 756 and 10.5 mm: the first fits, the second is below 100 mm.
+        # Rainfall classes 145 and 2 are 760 and 21 mm: the first fits, the second is below 100 mm.
         self.assertEqual(node(code), [150, 110, 40, 40])
 
 

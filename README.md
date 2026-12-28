@@ -4,7 +4,7 @@ ForageScope AI compares the rainfall, temperature, dry season, frost and soil pH
 
 **[Open the online atlas](https://abrandaojr.github.io/foragescope-ai/)** or go straight to a country, such as [Kenya](https://abrandaojr.github.io/foragescope-ai/#KEN).
 
-Buffel grass fits 73% of the 26 million hectares of grassland mapped in Kenya in 2024. With 30% less rain the share rises to 84%.
+Buffel grass fits 75% of the 26 million hectares of grassland mapped in Kenya in 2024. With 30% less rain the share rises to 84%.
 
 > **Prototype.** No agronomist has reviewed the ranges and no field trial has tested the results. Compared with 16,426 places where GBIF records the forages, a place with a record outscores random grassland of the same country 59 times in 100, and 8 of the 16 forages do not clearly beat chance. Do not use the output as planting advice.
 
